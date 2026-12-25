@@ -28,6 +28,9 @@ process do not share memory, streams or exceptions: what passes C++ objects betw
 | integer constants of the C headers | `abi/constants*.txt` | the values do not change |
 | what it needs of a runner | `abi/requires.txt` | nothing added: a runner that ran it runs the next one |
 
+Layouts and constants are measured with the compiler of the build, for each architecture: every C header the package
+carries, one by one, and the C++ types of `abi/types.list`, by the names a program uses.
+
 These conventions are part of it as well, and hold for a major version:
 
 | Convention | Value |
