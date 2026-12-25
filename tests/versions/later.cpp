@@ -19,7 +19,8 @@ static void check(bool held, const char* what) {
 static int libraries() {
     int n = 0;
     dl_iterate_phdr([](dl_phdr_info* i, size_t, void* p) {
-        *static_cast<int*>(p) += std::string_view(i->dlpi_name).contains("libokrt");
+        const std::string_view file = i->dlpi_name;
+        *static_cast<int*>(p) += file.substr(file.find_last_of("/\\") + 1) == "libokrt.okso";
         return 0;
     }, &n);
     return n;
