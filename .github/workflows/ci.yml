@@ -115,10 +115,12 @@ jobs:
             "$python" "$RUNNER_TEMP/unreleased.py" "$GITHUB_HEAD_REF" --okrun "$at"
           else
             gh release download "$OKRUN_VERSION" -R openkal-org/openkal-image -p "okrun-*-${{ matrix.system }}.zip" -D "$at"
-            unzip -q "$at"/okrun-*.zip -d "$at"
+            # By Python, which every runner has: the Windows one has no unzip. It keeps no mode of a file.
+            "$python" -m zipfile -e "$at"/okrun-*.zip "$at"
           fi
           okrun=$(find "$at" -type f \( -path '*/bin/okrun' -o -name okrun.exe \) | head -1)
           [ -n "$okrun" ] || { echo "::error::the package of okrun has no okrun"; exit 1; }
+          chmod +x "$okrun"
           "$okrun" --version
           echo "OKRUN=$okrun" >> "$GITHUB_ENV"
       - name: The images of this release
