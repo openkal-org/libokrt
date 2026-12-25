@@ -1,0 +1,29 @@
+# A second library, which uses the first.
+[package]
+name    = "other"
+version = "0.1.0"
+
+[dependencies]
+libokrt-dev = { path = "../../dist/libokrt-dev" }
+
+[targets.other]
+kind = "shared"
+
+[build]
+cxx_runtime  = { shared = "self-contained" }
+include_dirs = ["include", "../store/include"]
+
+[target.'cfg(os = "openkal")']
+platform = "openkal-platform@0.33.14"
+link     = { seal = [["okld", "note", "{}"], ["okld", "place", "{}"]] }
+
+[target.'cfg(os = "openkal")'.tools]
+okld   = "openkal-tools@0.10.0"
+okrun  = "openkal-tools@0.10.0"
+okprof = "openkal-tools@0.10.0"
+
+[target.'cfg(all(os = "openkal", arch = "x86_64"))'.build]
+ldflags = ["-L../../dist/libokrt-dev/lib/x86_64-openkal", "-l:libokrt_image.a", "-l:libokrt-1.okso", "-L../../out/x86_64", "-l:libstore.okso"]
+
+[target.'cfg(all(os = "openkal", arch = "aarch64"))'.build]
+ldflags = ["-L../../dist/libokrt-dev/lib/aarch64-openkal", "-l:libokrt_image.a", "-l:libokrt-1.okso", "-L../../out/aarch64", "-l:libstore.okso"]

@@ -1,0 +1,28 @@
+# An image that uses nothing of the library's state: its size is what an image costs.
+[package]
+name    = "add"
+version = "0.1.0"
+
+[dependencies]
+libokrt-dev = { path = "../../../dist/libokrt-dev" }
+
+[targets.add]
+kind = "shared"
+
+[build]
+cxx_runtime  = { shared = "self-contained" }
+
+[target.'cfg(os = "openkal")']
+platform = "openkal-platform@0.33.14"
+link     = { seal = [["okld", "note", "{}"], ["okld", "place", "{}"]] }
+
+[target.'cfg(os = "openkal")'.tools]
+okld   = "openkal-tools@0.10.0"
+okrun  = "openkal-tools@0.10.0"
+okprof = "openkal-tools@0.10.0"
+
+[target.'cfg(all(os = "openkal", arch = "x86_64"))'.build]
+ldflags = ["-L../../../dist/libokrt-dev/lib/x86_64-openkal", "-l:libokrt.a"]
+
+[target.'cfg(all(os = "openkal", arch = "aarch64"))'.build]
+ldflags = ["-L../../../dist/libokrt-dev/lib/aarch64-openkal", "-l:libokrt.a"]

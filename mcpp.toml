@@ -1,0 +1,47 @@
+[package]
+namespace   = "mcpplibs"
+name        = "libokrt"
+version     = "1.0.0"
+description = "The C and C++ standard library of openkal's images, as a library of its own: one image for each architecture, shared by the programs, libraries and plugins of a process, and the same as an archive."
+license     = "Apache-2.0"
+authors     = ["mcpplibs"]
+repo        = "https://github.com/openkal-org/libokrt"
+mcpp        = ">=2026.12.24.1"
+
+# The shared form, `libokrt-1.okso'. The number is the major version, which changes with a
+# layout, a virtual table or a convention of the compiler and with nothing else (docs/abi.md).
+[targets.okrt-1]
+kind = "shared"
+
+# WHAT IT CONSISTS OF: openkal-musl and openkal-llvm-runtime, compiled so that their names
+# can be exported. The platform states how an image is made; this library's versions of the
+# layers and of the tools are its own, for the platform's next version names this library.
+[target.'cfg(os = "openkal")']
+platform = "openkal-platform@0.33.14"
+
+[target.'cfg(os = "openkal")'.layers]
+compiler-runtime = { name = "openkal-llvm-runtime", version = "0.23.0", features = ["exported"] }
+"c++-abi"        = { name = "openkal-llvm-runtime", version = "0.23.0", features = ["exported"] }
+c-abi            = { name = "openkal-musl", version = "0.32.0", default-features = false, features = ["posix", "malloc-mimalloc", "exported"] }
+
+[target.'cfg(os = "openkal")'.tools]
+okld   = "openkal-tools@0.10.0"
+okrun  = "openkal-tools@0.10.0"
+okprof = "openkal-tools@0.10.0"
+
+# The image without what only a debugger reads, and that beside it, by its build identity:
+# `<build>/debug/.build-id'. Then the platform's own steps.
+[target.'cfg(all(os = "openkal", not(arch = "i686")))'.link]
+seal = [["okld", "debug-split", "{}", "-o", "debug"], ["okld", "note", "{}"], ["okld", "place", "{}"], ["okld", "check", "{}", "--with", "{needed}"]]
+
+# The names are listed for the two architectures the shared form is for; i386 has the
+# archive alone, and names of its own for a time of sixty-four bits.
+[target.'cfg(all(os = "openkal", arch = "i686"))'.build]
+ldflags = ["--undefined-version"]
+
+[build]
+sources = ["src/*.c"]
+
+[build-dependencies]
+openkal-tools = { version = "0.10.0", tools = ["okld"] }
+libokrt-tools = { path = "tools", tools = ["okrt-package"] }

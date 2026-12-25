@@ -1,0 +1,19 @@
+/* The allocation functions, which a program may define itself: this library then uses the
+ * program's, wherever it allocates what a program frees and the reverse. Every other name it
+ * uses of its own is bound within it. For the linker (`--dynamic-list'). */
+{
+  malloc;
+  calloc;
+  realloc;
+  reallocarray;
+  free;
+  aligned_alloc;
+  memalign;
+  posix_memalign;
+  valloc;
+  malloc_usable_size;
+  _Znw*;
+  _Zna*;
+  _Zdl*;
+  _Zda*;
+};
