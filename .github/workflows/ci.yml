@@ -49,7 +49,8 @@ jobs:
         if: github.event_name == 'pull_request'
         run: |
           at="https://raw.githubusercontent.com/openkal-org/openkal/$GITHUB_HEAD_REF/tools/unreleased.py"
-          curl -fsSL --retry 5 "$at" -o "$RUNNER_TEMP/unreleased.py" || { echo "openkal has no branch of this name"; exit 0; }
+          git ls-remote --exit-code --heads https://github.com/openkal-org/openkal.git "$GITHUB_HEAD_REF" > /dev/null || { [ $? = 2 ] && echo "openkal has no branch of this name" && exit 0; exit 1; }
+          curl -fsSL --retry 5 --retry-all-errors "$at" -o "$RUNNER_TEMP/unreleased.py"
           python3 "$RUNNER_TEMP/unreleased.py" "$GITHUB_HEAD_REF"
       - name: The library for each architecture, and its packages
         run: |
@@ -106,7 +107,8 @@ jobs:
           at="$RUNNER_TEMP/okrun"; mkdir -p "$at"
           python=python3; [ "$RUNNER_OS" = Windows ] && python=python
           script="https://raw.githubusercontent.com/openkal-org/openkal/${GITHUB_HEAD_REF:-main}/tools/unreleased.py"
-          if [ -n "$GITHUB_HEAD_REF" ] && curl -fsSL --retry 5 "$script" -o "$RUNNER_TEMP/unreleased.py"; then
+          if [ -n "$GITHUB_HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/openkal-org/openkal.git "$GITHUB_HEAD_REF" > /dev/null; then
+            curl -fsSL --retry 5 --retry-all-errors "$script" -o "$RUNNER_TEMP/unreleased.py"
             "$python" "$RUNNER_TEMP/unreleased.py" "$GITHUB_HEAD_REF" --okrun "$at"
           else
             gh release download "$OKRUN_VERSION" -R openkal-org/openkal-image -p "okrun-*-${{ matrix.system }}.zip" -D "$at"
