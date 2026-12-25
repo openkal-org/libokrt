@@ -1,12 +1,12 @@
 // okrt-package --- libokrt's two packages, from one architecture's build of it.
 //
-//   okrt-package --objects <list> --database <compile_commands.json> --library <libokrt-N.okso>
+//   okrt-package --objects <list> --database <compile_commands.json> --library <libokrt.okso>
 //                --resolution <resolution.json> --ar <llvm-ar> --arch <arch> --root <libokrt> --out <directory>
 //   okrt-package merge <out> <directory>...      those of several architectures as one
 //
-//   <out>/libokrt/       what runs programs: lib/<arch>/libokrt-N.okso
+//   <out>/libokrt/       what runs programs: lib/<arch>/libokrt.okso
 //   <out>/libokrt-dev/   what builds them: include/, share/libc++/, lib/<arch>-openkal/{libokrt.a, libokrt_image.a,
-//                        libokrt-N.okso} and mcpp.toml
+//                        libokrt.okso} and mcpp.toml
 //
 // What an architecture has of its own is beneath its name, and the rest is the same bytes in every
 // build, so the packages of several architectures are their trees put into one another.

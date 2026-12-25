@@ -7,7 +7,7 @@ set -euo pipefail
 cd "$(dirname "$0")/.."
 usage="usage: ledger.sh check|update <arch>"
 what=${1:?$usage} arch=${2:?$usage}
-library=dist/libokrt/lib/$arch/libokrt-1.okso
+library=dist/libokrt/lib/$arch/libokrt.okso
 include=dist/libokrt-dev/include
 okld=$("${MCPP:-mcpp}" self env --target "$arch-openkal" --format json | jq -r .data.tools.okld)
 

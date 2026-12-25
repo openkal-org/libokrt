@@ -1,4 +1,4 @@
-// One run-time for all the images of a process (libokrt-1.okso), and what follows from it. It ends with the
+// One run-time for all the images of a process (libokrt.okso), and what follows from it. It ends with the
 // line `-- failures: 0 --' where all of it holds.
 #include <cstdio>
 #include <cstring>

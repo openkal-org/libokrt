@@ -8,14 +8,14 @@ version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' "$here/../mcpp.toml" | head -1)
 work=$(mktemp -d)
 failed=0 count=0
 for tag in $(gh release list -R openkal-org/libokrt --limit 200 --json tagName --jq '.[].tagName'); do
-  # A release of another major version has its own library, which this one stands beside.
-  [ "$tag" != "$version" ] && [ "${tag%%.*}" = "${version%%.*}" ] || continue
+  [ "$tag" != "$version" ] || continue
   gh release download "$tag" -R openkal-org/libokrt -p "libokrt-$tag-tests.tar.gz" -D "$work"
   mkdir "$work/$tag"
   tar -xzf "$work/libokrt-$tag-tests.tar.gz" -C "$work/$tag"
   images=$work/$tag/$arch
   cp "$library" "$images/"
-  rm -f "$images/needs-later.oke"        # what it lacked then, a release since may have
+  # What it lacked then, a release since may have; and the later release made for its test is not this one.
+  rm -rf "$images/needs-later.oke" "$images/later"
   echo "== the images of $tag"
   bash "$here/run.sh" "$okrun" "$images" || failed=1
   count=$((count + 1))

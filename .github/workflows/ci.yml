@@ -5,8 +5,8 @@ name: CI
 #   library   The three architectures are built on one machine and their packages are one. The ledger holds:
 #             the library offers its names under their nodes and nothing else, and its headers state the
 #             recorded facts. A small library over it stays small.
-#   run       THE SAME BYTES run on every system of their architecture: the test images of this release, and
-#             those of every release before it with this release's library.
+#   run       THE SAME BYTES run on every system of their architecture: the test images of this release, with
+#             its library and with a later one made for the test, and those of every release before it.
 #
 # Before a release of the family the versions of the branches of one name are taken from those branches
 # (openkal's tools/unreleased.py), and okrun is the one openkal-image's pull request packed.
@@ -124,4 +124,4 @@ jobs:
       - name: The images of this release
         run: tests/run.sh "$OKRUN" "out/${{ matrix.arch }}"
       - name: The images of the releases before it
-        run: tests/earlier.sh "$OKRUN" "${{ matrix.arch }}" "out/${{ matrix.arch }}/libokrt-1.okso"
+        run: tests/earlier.sh "$OKRUN" "${{ matrix.arch }}" "out/${{ matrix.arch }}/libokrt.okso"

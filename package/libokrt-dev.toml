@@ -36,10 +36,10 @@ include_dirs = ["include/i686"]
 [runtime]
 artifacts = [
   { abi = "x86_64-openkal", role = "static-library", path = "lib/x86_64-openkal/libokrt.a", provenance = "libokrt" },
-  { abi = "x86_64-openkal", role = "shared-library", path = "lib/x86_64-openkal/libokrt-1.okso", provenance = "libokrt" },
+  { abi = "x86_64-openkal", role = "shared-library", path = "lib/x86_64-openkal/libokrt.okso", provenance = "libokrt" },
   { abi = "x86_64-openkal", role = "nonshared-library", path = "lib/x86_64-openkal/libokrt_image.a", provenance = "libokrt" },
   { abi = "aarch64-openkal", role = "static-library", path = "lib/aarch64-openkal/libokrt.a", provenance = "libokrt" },
-  { abi = "aarch64-openkal", role = "shared-library", path = "lib/aarch64-openkal/libokrt-1.okso", provenance = "libokrt" },
+  { abi = "aarch64-openkal", role = "shared-library", path = "lib/aarch64-openkal/libokrt.okso", provenance = "libokrt" },
   { abi = "aarch64-openkal", role = "nonshared-library", path = "lib/aarch64-openkal/libokrt_image.a", provenance = "libokrt" },
   { abi = "i686-openkal", role = "static-library", path = "lib/i686-openkal/libokrt.a", provenance = "libokrt" },
 ]

@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# build.sh <arch>: images that meet the library in another version than their own, into out/<arch>/.
+# build.sh <arch>: images that meet the library in another release than their own, into out/<arch>/.
 #
-#   needs-later.oke    was linked with a release that has the node LIBOKRT_1.9: this one refuses it
-#   libokrt-2.okso     this library under another major version
-#   second.oke         a program of that version
-#   libsecond.okso     a library of that version, which `majors.oke', a program of this one, opens
+#   needs-later.oke          was linked with a release that has the node LIBOKRT_1.9: this one refuses it
+#   later/libokrt.okso       such a release: this one, and what a release since 1.8 and one since 1.9 have added
+#   later/libearlier.okso    a library that was linked with the one of 1.8
+#   later/later.oke          a program that was linked with the one of 1.9 and uses that library
 #
 # No package has such a library, so the images are linked by hand: with the words a build of tests/program
 # states in its contract, and the platform's own notes.
@@ -23,7 +23,7 @@ mapfile -t ld  < <(words .link)
 
 compile() {   # <source> [flag]...: the object's name on the standard output
   local source=$1 object; shift
-  object=$work/$(basename "${source%.*}").o
+  object=$work/$(basename "$source").o
   case $source in
     *.cpp) "${cxx[@]}" -std=c++23 "$@" -c "$source" -o "$object" ;;
     *)     "${cc[@]}" "$@" -c "$source" -o "$object" ;;
@@ -32,7 +32,7 @@ compile() {   # <source> [flag]...: the object's name on the standard output
 }
 link() {      # <image> <word>...
   local image=$1; shift
-  "${ld[@]}" "$@" "$work/ok-notes.o" -o "$image"
+  "${ld[@]}" "$@" "$work/ok-notes.S.o" -o "$image"
   "$okld" note "$image" > /dev/null
   "$okld" place "$image" > /dev/null
 }
@@ -40,18 +40,21 @@ link() {      # <image> <word>...
 "$okld" note-source > "$work/ok-notes.S"
 compile "$work/ok-notes.S" > /dev/null
 
-# A later release, as far as its user sees it: its names and their nodes.
-printf 'LIBOKRT_1.0 { global: okrt_main; local: *; };\nLIBOKRT_1.9 { global: later_name; } LIBOKRT_1.0;\n' > "$work/later.map"
-mkdir "$work/later"
-link "$work/later/libokrt-1.okso" -soname libokrt-1.okso --version-script="$work/later.map" "$(compile later.c)"
-link "$out/needs-later.oke" -e ok_main "$(compile needs-later.c)" "$lib/libokrt_image.a" "$work/later/libokrt-1.okso"
+# Two releases after this one: the objects its build linked, without the platform's notes, and what each adds. Their
+# version scripts are written from their ledgers, as this one's is (build.mcpp).
+mapfile -t objects < <(grep -v ok-notes "$(ls -t "$root"/target/"$arch"-openkal/*/objects/bin/libokrt.okso.list | head -1)")
+release() {   # <directory> <source> <line of the ledger>...
+  local at=$1 source=$2; shift 2
+  mkdir -p "$at"
+  { cat "$root/abi/names.txt"; printf '%s\n' "$@"; } > "$work/names.txt"
+  "$okld" abi exports "$work/names.txt" --library LIBOKRT > "$work/exports.map"
+  link "$at/libokrt.okso" -soname libokrt.okso --version-script="$work/exports.map" \
+    --dynamic-list="$root/abi/replaceable.list" "${objects[@]}" "$(compile "$source")"
+}
+rm -rf "$out/later"
+release "$work/earlier" earlier.c 'scale c 1.8.0'
+release "$out/later"    later.c   'scale c 1.8.0 scale 1.9.0' 'scale c 1.9.0' 'later_name c 1.9.0'
 
-# This release under the name of another major version: the objects its build linked, without the platform's notes.
-mapfile -t objects < <(grep -v ok-notes "$(ls -t "$root"/target/"$arch"-openkal/*/objects/bin/libokrt-1.okso.list | head -1)")
-{ echo 'LIBOKRT_2.0 { global:'; awk '!/^#/ && NF { print "  " $1 ";" }' "$root/abi/names.txt"; echo '  local: *; };'; } > "$work/second.map"
-link "$out/libokrt-2.okso" -soname libokrt-2.okso --version-script="$work/second.map" --dynamic-list="$root/abi/replaceable.list" \
-  "${objects[@]}"
-second=("$(compile second.cpp)" "$lib/libokrt_image.a" "$out/libokrt-2.okso")
-link "$out/libsecond.okso" -soname libsecond.okso "${second[@]}"
-link "$out/second.oke" -e ok_main "$(compile second-program.cpp)" "${second[@]}"
-link "$out/majors.oke" -e ok_main "$(compile majors.cpp)" "$lib/libokrt_image.a" "$lib/libokrt-1.okso"
+link "$out/needs-later.oke" -e ok_main "$(compile needs-later.c)" "$lib/libokrt_image.a" "$out/later/libokrt.okso"
+link "$out/later/libearlier.okso" -soname libearlier.okso "$(compile earlier.cpp -fvisibility=default)" "$lib/libokrt_image.a" "$work/earlier/libokrt.okso"
+link "$out/later/later.oke" -e ok_main "$(compile later.cpp)" "$lib/libokrt_image.a" "$out/later/libearlier.okso" "$out/later/libokrt.okso"

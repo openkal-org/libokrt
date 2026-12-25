@@ -8,7 +8,7 @@ arch=${1:?usage: tests/build.sh <x86_64|aarch64>}
 cd "$(dirname "$0")"
 out=$PWD/../out/$arch
 mkdir -p "$out"
-cp ../dist/libokrt/lib/"$arch"/libokrt-*.okso "$out/"
+cp ../dist/libokrt/lib/"$arch"/libokrt.okso "$out/"
 
 image() {   # <project> <file> [as <name>] [mcpp arguments]
   local project=$1 file=$2 as=$2

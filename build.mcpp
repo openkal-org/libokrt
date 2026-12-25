@@ -35,20 +35,23 @@ int main() {
     fs::rename(map, stated);
     mcpp::link_flag(("--version-script=" + stated.generic_string()).c_str());
     mcpp::link_flag(("--dynamic-list=" + replaceable.generic_string()).c_str());
+    // The release the file is of, as an ELF package metadata note; its quotes and commas as the linker reads them.
+    mcpp::link_flag(std::format("--package-metadata={{%22type%22:%22mcpp%22%2C%22name%22:%22libokrt%22%2C%22version%22:%22{}%22}}",
+                                mcpp::package_version()).c_str());
 
     mcpp::action package;
     package.id = "package";
     package.role = mcpp::roles::artifact;
     package.arg(mcpp::dep_bin("libokrt-tools", "okrt-package"))
-        .arg("--objects").arg(mcpp::objects_of("okrt-1"))
+        .arg("--objects").arg(mcpp::objects_of("okrt"))
         .arg("--database").arg("${mcpp.compile_db}")
-        .arg("--library").arg("${mcpp.target_file:okrt-1}")
+        .arg("--library").arg("${mcpp.target_file:okrt}")
         .arg("--resolution").arg("${mcpp.out_dir}/resolution.json")
         .arg("--ar").arg(mcpp::tool("ar"))
         .arg("--arch").arg(arch.c_str())
         .arg("--root").arg(root.generic_string().c_str())
         .arg("--out").arg("${mcpp.out_dir}/package")
-        .input("${mcpp.target_file:okrt-1}")
+        .input("${mcpp.target_file:okrt}")
         .input("package/libokrt-dev.toml")
         .output("${mcpp.out_dir}/package/contents.txt")
         .submit();

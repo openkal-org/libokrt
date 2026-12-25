@@ -3,6 +3,7 @@
 # what did not, and ends with `-- failures: 0 --'.
 set -uo pipefail
 okrun=$1
+script=$(cd "$(dirname "$0")" && pwd)/$(basename "$0")
 cd "$2" || exit 2
 failed=0
 wrong() { echo "::error::$1"; failed=1; }
@@ -32,7 +33,17 @@ if [ -e needs-later.oke ]; then
   echo "== needs-later"
   "$okrun" ./needs-later.oke > needs-later.log 2>&1; status=$?
   tr -d '\r' < needs-later.log
-  [ $status = 127 ] && grep -q 'needs LIBOKRT_1.9 of libokrt-1.okso' needs-later.log && ! grep -q 'it ran' needs-later.log \
+  [ $status = 127 ] && grep -q 'needs LIBOKRT_1.9 of libokrt.okso' needs-later.log && ! grep -q 'it ran' needs-later.log \
     || wrong "needs-later ended with $status"
+fi
+
+# These images with a later release of the library (tests/versions): its file has the same name, and they run as
+# they do with their own.
+if [ -d later ]; then
+  for image in *.oke *.okso; do
+    case $image in needs-later.oke | libokrt.okso) ;; *) cp "$image" later/ ;; esac
+  done
+  echo "== with a later release of the library"
+  bash "$script" "$okrun" later || failed=1
 fi
 exit $failed

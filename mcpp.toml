@@ -8,9 +8,9 @@ authors     = ["mcpplibs"]
 repo        = "https://github.com/openkal-org/libokrt"
 mcpp        = ">=2026.12.24.1"
 
-# The shared form, `libokrt-1.okso'. The number is the major version, which changes with a
-# layout, a virtual table or a convention of the compiler and with nothing else (docs/abi.md).
-[targets.okrt-1]
+# The shared form, `libokrt.okso'. The name states no version and does not change: which release a file is, is in
+# the file, and one file serves the images of every release before it (docs/abi.md).
+[targets.okrt]
 kind = "shared"
 
 # WHAT IT CONSISTS OF: openkal-musl and openkal-llvm-runtime, compiled so that their names

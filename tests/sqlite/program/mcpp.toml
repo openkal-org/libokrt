@@ -23,7 +23,7 @@ okrun  = "openkal-tools@0.10.0"
 okprof = "openkal-tools@0.10.0"
 
 [target.'cfg(all(os = "openkal", arch = "x86_64"))'.build]
-ldflags = ["-L../../../dist/libokrt-dev/lib/x86_64-openkal", "-l:libokrt_image.a", "-l:libokrt-1.okso"]
+ldflags = ["-L../../../dist/libokrt-dev/lib/x86_64-openkal", "-l:libokrt_image.a", "-l:libokrt.okso"]
 
 [target.'cfg(all(os = "openkal", arch = "aarch64"))'.build]
-ldflags = ["-L../../../dist/libokrt-dev/lib/aarch64-openkal", "-l:libokrt_image.a", "-l:libokrt-1.okso"]
+ldflags = ["-L../../../dist/libokrt-dev/lib/aarch64-openkal", "-l:libokrt_image.a", "-l:libokrt.okso"]

@@ -6,7 +6,7 @@ programs what glibc and libstdc++ are to Linux programs.
 
 | Form | File | For |
 |---|---|---|
-| shared | `libokrt-1.okso` | programs, libraries and plugins that pass C++ objects and exceptions to one another |
+| shared | `libokrt.okso` | programs, libraries and plugins that pass C++ objects and exceptions to one another |
 | static | `libokrt.a` | a program that carries its own copy |
 
 | Part | Source |

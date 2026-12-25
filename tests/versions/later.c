@@ -1,3 +1,6 @@
-/* A release of the library that is later than this one, as far as `needs-later.c' uses it. */
-__attribute__((__visibility__("default"))) int okrt_main(int (*program)(int, char**, char**)) { return program(0, 0, 0); }
+/* What the release after that has: a name of its own, and another meaning of `scale'. The former definition is kept,
+ * under the node it was first offered by (compat/README.md). */
 __attribute__((__visibility__("default"))) int later_name(void) { return 0; }
+__attribute__((__visibility__("default"))) int scale(int x) { return 100 * x; }
+__attribute__((__visibility__("default"))) int scale_1_8(int x) { return 10 * x; }
+__asm__(".symver scale_1_8, scale@LIBOKRT_1.8, remove");

@@ -1,15 +1,15 @@
 # What libokrt promises
 
-A program, a library or a plugin built with one release of libokrt runs with every later release of the same
-major version, unchanged. This document states what that consists of and how a release is held to it. The rule and
-its form of record, the ledger, are openkal-image's ([The ledger](https://github.com/openkal-org/openkal-image/blob/main/docs/abi.md));
-this library's ledger is `abi/`.
+A program, a library or a plugin built with one release of libokrt runs with every later release, unchanged. This
+document states what that consists of and how a release is held to it. The rule and its form of record, the ledger, are
+openkal-image's ([The ledger](https://github.com/openkal-org/openkal-image/blob/main/docs/abi.md)); this library's ledger
+is `abi/`.
 
 ## The two forms
 
 | | shared | static |
 |---|---|---|
-| File | `libokrt-1.okso` | `libokrt.a` |
+| File | `libokrt.okso` | `libokrt.a` |
 | Architectures | x86_64, aarch64 | x86_64, aarch64, i686 |
 | Contents | the names of the ledger, under their version nodes | the same objects |
 | An image that uses it | is bound to the one image of the process | carries what it uses, and exports none of it but what the runner reads (`__okrun_snapshot`) |
@@ -17,6 +17,11 @@ this library's ledger is `abi/`.
 
 Both are one compile of one source, so a program is the same whichever it takes. Two copies of the library in one
 process do not share memory, streams or exceptions: what passes C++ objects between images takes the shared form.
+
+**The shared form has one name for good.** Which release a file is, is in the file: the version nodes of its names, which
+a runner compares before an image runs, and the release itself, which `okld inspect libokrt.okso` prints. The images of
+a process may have been built with different releases; one file serves them all, and they share its heap, its streams
+and its exceptions.
 
 ## The promise
 
@@ -31,7 +36,7 @@ process do not share memory, streams or exceptions: what passes C++ objects betw
 Layouts and constants are measured with the compiler of the build, for each architecture: every C header the package
 carries, one by one, and the C++ types of `abi/types.list`, by the names a program uses.
 
-These conventions are part of it as well, and hold for a major version:
+These conventions are part of it as well:
 
 | Convention | Value |
 |---|---|
@@ -56,12 +61,13 @@ that calls the library's own finds it by `dlsym(RTLD_NEXT, "malloc")`.
 - A **patch** release changes no name.
 - A **minor** release adds names. Each belongs to the node `LIBOKRT_<major>.<minor>` that first had it, the linker writes
   the nodes an image uses into it, and a runner compares them before the image runs:
-  `app.oke: it needs LIBOKRT_1.4 of libokrt-1.okso, and the one found provides up to LIBOKRT_1.2`.
-- A **major** release changes a layout, a table, a constant or a convention, and with it the name of the file. The
-  package carries the earlier files beside it, and images of both run in one process.
+  `app.oke: it needs LIBOKRT_1.4 of libokrt.okso, and the one found provides up to LIBOKRT_1.2`.
+- **No release takes anything away.** A name that is given another meaning gets a second definition under the node of
+  that release, and what was built before keeps the first. A type, a constant or a convention of new builds that
+  differs from the former is added beside it: the C functions that use it have such second definitions, and C++ has
+  another inline namespace, whose names are others. A change that cannot be made in this way is not made.
 
-A name whose meaning changes gets a second definition under the node of its release; what was built before keeps the
-first. What answers a withdrawn name is in `compat/`, calls what is current, and adds nothing.
+What answers a withdrawn name is in `compat/`, calls what is current, and adds nothing.
 
 ## A release
 
@@ -69,6 +75,6 @@ first. What answers a withdrawn name is in `compat/`, calls what is current, and
    links the names of the ledger and splits the debug information off by build identity (`<build>/debug`).
 2. `tests/build.sh <arch>` builds the test images over `dist/`, and `tools/ledger.sh check <arch>` holds the ledger to
    the library, to the headers a program sees, and to the ledger of the release before.
-3. `tests/run.sh` runs the images on every system, and `tests/earlier.sh` those of every earlier release with the
-   shared library of this one.
+3. `tests/run.sh` runs the images on every system, with this library and with a later one that is made for the test
+   (`tests/versions`), and `tests/earlier.sh` those of every earlier release with this library.
 4. `.github/workflows/release.yml` attaches the two packages, the test images and the debug information.
