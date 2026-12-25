@@ -62,16 +62,19 @@ jobs:
         run: for arch in x86_64 aarch64; do tools/ledger.sh check "$arch"; done
       - name: A small library stays small
         run: |
-          # Without what a debugger alone reads: a C library, and one that takes and returns strings.
-          strip="$HOME/.mcpp/registry/data/xpkgs/xim-x-llvm/$LLVM/bin/llvm-strip"
+          # As a package carries them, without what a debugger alone reads: a C library, and one that takes
+          # and returns strings.
+          okld=$(mcpp self env --target x86_64-openkal --format json | jq -r .data.tools.okld)
           for arch in x86_64 aarch64; do
             for limit in libadd:16384 libwords:307200; do
-              "$strip" -o small "out/$arch/${limit%:*}.okso"
-              size=$(stat -c %s small)
+              cp "out/$arch/${limit%:*}.okso" small.okso
+              "$okld" debug-split small.okso -o "$RUNNER_TEMP/debug" > /dev/null
+              size=$(stat -c %s small.okso)
               echo "$arch ${limit%:*}: $size bytes of ${limit#*:}"
               [ "$size" -le "${limit#*:}" ] || { echo "::error::${limit%:*}.okso for $arch has grown"; exit 1; }
             done
           done
+          rm small.okso
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist/, if-no-files-found: error }
       - uses: actions/upload-artifact@v4
