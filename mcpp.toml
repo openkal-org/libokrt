@@ -14,15 +14,16 @@ mcpp        = ">=2026.12.24.1"
 kind = "shared"
 
 # WHAT IT CONSISTS OF: openkal-musl and openkal-llvm-runtime, compiled so that their names
-# can be exported. The platform states how an image is made; this library's versions of the
-# layers and of the tools are its own, for the platform's next version names this library.
+# can be exported. The platform states how an image is made; the versions of the family are this
+# library's own (`override'), for the platform's next version names this library.
 [target.'cfg(os = "openkal")']
 platform = "openkal-platform@0.33.14"
 
-[target.'cfg(os = "openkal")'.layers]
-compiler-runtime = { name = "openkal-llvm-runtime", version = "0.23.0", features = ["exported"] }
-"c++-abi"        = { name = "openkal-llvm-runtime", version = "0.23.0", features = ["exported"] }
-c-abi            = { name = "openkal-musl", version = "0.32.0", default-features = false, features = ["posix", "malloc-mimalloc", "exported"] }
+[target.'cfg(os = "openkal")'.dependencies]
+openkal-musl         = { version = "0.32.0", override = true, default-features = false, features = ["posix", "malloc-mimalloc", "exported"] }
+openkal-llvm-runtime = { version = "0.23.0", override = true, features = ["exported"] }
+openkal-ld           = { version = "0.10.0", override = true, default-features = false }
+openkal              = { version = "0.27.5", override = true }
 
 [target.'cfg(os = "openkal")'.tools]
 okld   = "openkal-tools@0.10.0"
