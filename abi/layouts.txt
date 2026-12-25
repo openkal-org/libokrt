@@ -1,0 +1,446 @@
+ACTION 4 4
+Dl_info 32 8 dli_fname@0 dli_fbase@8 dli_sname@16 dli_saddr@24
+ENTRY 16 8 key@0 data@8
+EPOLL_EVENTS 4 4
+Elf32_Addr 4 4
+Elf32_Chdr 12 4 ch_type@0 ch_size@4 ch_addralign@8
+Elf32_Conflict 4 4
+Elf32_Dyn 8 4 d_tag@0 d_un@4
+Elf32_Ehdr 52 4 e_ident@0 e_type@16 e_machine@18 e_version@20 e_entry@24 e_phoff@28 e_shoff@32 e_flags@36 e_ehsize@40 e_phentsize@42 e_phnum@44 e_shentsize@46 e_shnum@48 e_shstrndx@50
+Elf32_Half 2 2
+Elf32_Lib 20 4 l_name@0 l_time_stamp@4 l_checksum@8 l_version@12 l_flags@16
+Elf32_Move 24 8 m_value@0 m_info@8 m_poffset@12 m_repeat@16 m_stride@18
+Elf32_Nhdr 12 4 n_namesz@0 n_descsz@4 n_type@8
+Elf32_Off 4 4
+Elf32_Phdr 32 4 p_type@0 p_offset@4 p_vaddr@8 p_paddr@12 p_filesz@16 p_memsz@20 p_flags@24 p_align@28
+Elf32_RegInfo 24 4 ri_gprmask@0 ri_cprmask@4 ri_gp_value@20
+Elf32_Rel 8 4 r_offset@0 r_info@4
+Elf32_Rela 12 4 r_offset@0 r_info@4 r_addend@8
+Elf32_Relr 4 4
+Elf32_Section 2 2
+Elf32_Shdr 40 4 sh_name@0 sh_type@4 sh_flags@8 sh_addr@12 sh_offset@16 sh_size@20 sh_link@24 sh_info@28 sh_addralign@32 sh_entsize@36
+Elf32_Sword 4 4
+Elf32_Sxword 8 8
+Elf32_Sym 16 4 st_name@0 st_value@4 st_size@8 st_info@12 st_other@13 st_shndx@14
+Elf32_Syminfo 4 2 si_boundto@0 si_flags@2
+Elf32_Verdaux 8 4 vda_name@0 vda_next@4
+Elf32_Verdef 20 4 vd_version@0 vd_flags@2 vd_ndx@4 vd_cnt@6 vd_hash@8 vd_aux@12 vd_next@16
+Elf32_Vernaux 16 4 vna_hash@0 vna_flags@4 vna_other@6 vna_name@8 vna_next@12
+Elf32_Verneed 16 4 vn_version@0 vn_cnt@2 vn_file@4 vn_aux@8 vn_next@12
+Elf32_Versym 2 2
+Elf32_Word 4 4
+Elf32_Xword 8 8
+Elf32_auxv_t 8 4 a_type@0 a_un@4
+Elf32_gptab 8 4 gt_header@0 gt_entry@0
+Elf64_Addr 8 8
+Elf64_Chdr 24 8 ch_type@0 ch_reserved@4 ch_size@8 ch_addralign@16
+Elf64_Dyn 16 8 d_tag@0 d_un@8
+Elf64_Ehdr 64 8 e_ident@0 e_type@16 e_machine@18 e_version@20 e_entry@24 e_phoff@32 e_shoff@40 e_flags@48 e_ehsize@52 e_phentsize@54 e_phnum@56 e_shentsize@58 e_shnum@60 e_shstrndx@62
+Elf64_Half 2 2
+Elf64_Lib 20 4 l_name@0 l_time_stamp@4 l_checksum@8 l_version@12 l_flags@16
+Elf64_Move 32 8 m_value@0 m_info@8 m_poffset@16 m_repeat@24 m_stride@26
+Elf64_Nhdr 12 4 n_namesz@0 n_descsz@4 n_type@8
+Elf64_Off 8 8
+Elf64_Phdr 56 8 p_type@0 p_flags@4 p_offset@8 p_vaddr@16 p_paddr@24 p_filesz@32 p_memsz@40 p_align@48
+Elf64_Rel 16 8 r_offset@0 r_info@8
+Elf64_Rela 24 8 r_offset@0 r_info@8 r_addend@16
+Elf64_Relr 8 8
+Elf64_Section 2 2
+Elf64_Shdr 64 8 sh_name@0 sh_type@4 sh_flags@8 sh_addr@16 sh_offset@24 sh_size@32 sh_link@40 sh_info@44 sh_addralign@48 sh_entsize@56
+Elf64_Sword 4 4
+Elf64_Sxword 8 8
+Elf64_Sym 24 8 st_name@0 st_info@4 st_other@5 st_shndx@6 st_value@8 st_size@16
+Elf64_Syminfo 4 2 si_boundto@0 si_flags@2
+Elf64_Verdaux 8 4 vda_name@0 vda_next@4
+Elf64_Verdef 20 4 vd_version@0 vd_flags@2 vd_ndx@4 vd_cnt@6 vd_hash@8 vd_aux@12 vd_next@16
+Elf64_Vernaux 16 4 vna_hash@0 vna_flags@4 vna_other@6 vna_name@8 vna_next@12
+Elf64_Verneed 16 4 vn_version@0 vn_cnt@2 vn_file@4 vn_aux@8 vn_next@12
+Elf64_Versym 2 2
+Elf64_Word 4 4
+Elf64_Xword 8 8
+Elf64_auxv_t 16 8 a_type@0 a_un@8
+Elf_MIPS_ABIFlags_v0 24 4 version@0 isa_level@2 isa_rev@3 gpr_size@4 cpr1_size@5 cpr2_size@6 fp_abi@7 isa_ext@8 ases@12 flags1@16 flags2@20
+Elf_Options 8 4 kind@0 size@1 section@2 info@4
+Elf_Options_Hw 8 4 hwp_flags1@0 hwp_flags2@4
+FTW 8 4 base@0 level@4
+HEADER 12 4
+Sg_io_hdr 88 8 interface_id@0 dxfer_direction@4 cmd_len@8 mx_sb_len@9 iovec_count@10 dxfer_len@12 dxferp@16 cmdp@24 sbp@32 timeout@40 flags@44 pack_id@48 usr_ptr@56 status@64 masked_status@65 msg_status@66 sb_len_wr@67 host_status@68 driver_status@70 resid@72 duration@76 info@80
+Sg_req_info 24 8 req_state@0 orphan@1 sg_io_owned@2 problem@3 pack_id@4 usr_ptr@8 duration@16 unused@20
+Sg_scsi_id 32 4 host_no@0 channel@4 scsi_id@8 lun@12 scsi_type@16 h_cmd_per_lun@20 d_queue_depth@22 unused@24
+VISIT 4 4
+acct_v3 64 4 ac_flag@0 ac_version@1 ac_tty@2 ac_exitcode@4 ac_uid@8 ac_gid@12 ac_pid@16 ac_ppid@20 ac_btime@24 ac_etime@28 ac_utime@32 ac_stime@34 ac_mem@36 ac_io@38 ac_rw@40 ac_minflt@42 ac_majflt@44 ac_swaps@46 ac_comm@48
+addrinfo 48 8 ai_flags@0 ai_family@4 ai_socktype@8 ai_protocol@12 ai_addrlen@16 ai_addr@24 ai_canonname@32 ai_next@40
+aiocb 168 8 aio_fildes@0 aio_lio_opcode@4 aio_reqprio@8 aio_buf@16 aio_nbytes@24 aio_sigevent@32 aio_offset@128
+ar_hdr 60 1 ar_name@0 ar_date@16 ar_uid@28 ar_gid@34 ar_mode@40 ar_size@48 ar_fmag@58
+arpd_request 40 8 req@0 ip@4 dev@8 stamp@16 updated@24 ha@32
+arphdr 8 2 ar_hrd@0 ar_pro@2 ar_hln@4 ar_pln@5 ar_op@6
+arpreq 68 4 arp_pa@0 arp_ha@16 arp_flags@32 arp_netmask@36 arp_dev@52
+arpreq_old 52 4 arp_pa@0 arp_ha@16 arp_flags@32 arp_netmask@36
+bandinfo 8 4 bi_pri@0 bi_flag@4
+caddr_t 8 8
+cc_t 1 1
+ccs_modesel_head 12 1 _r1@0 medium@1 _r2@2 block_desc_length@3 density@4 number_blocks_hi@5 number_blocks_med@6 number_blocks_lo@7 _r3@8 block_length_hi@9 block_length_med@10 block_length_lo@11
+cmsghdr 16 4 cmsg_len@0 cmsg_level@8 cmsg_type@12
+comp_t 2 2
+cookie_io_functions_t 32 8 read@0 write@8 seek@16 close@24
+cpu_set_t 128 8
+crypt_data 260 4 initialized@0
+div_t 8 4 quot@0 rem@4
+dl_phdr_info 64 8 dlpi_addr@0 dlpi_name@8 dlpi_phdr@16 dlpi_phnum@24 dlpi_adds@32 dlpi_subs@40 dlpi_tls_modid@48 dlpi_tls_data@56
+dqblk 72 8 dqb_bhardlimit@0 dqb_bsoftlimit@8 dqb_curspace@16 dqb_ihardlimit@24 dqb_isoftlimit@32 dqb_curinodes@40 dqb_btime@48 dqb_itime@56 dqb_valid@64
+dqinfo 24 8 dqi_bgrace@0 dqi_igrace@8 dqi_flags@16 dqi_valid@20
+elf_prpsinfo 136 8 pr_state@0 pr_sname@1 pr_zomb@2 pr_nice@3 pr_flag@8 pr_uid@16 pr_gid@20 pr_pid@24 pr_ppid@28 pr_pgrp@32 pr_sid@36 pr_fname@40 pr_psargs@56
+elf_prstatus 336 8 pr_info@0 pr_cursig@12 pr_sigpend@16 pr_sighold@24 pr_pid@32 pr_ppid@36 pr_pgrp@40 pr_sid@44 pr_utime@48 pr_stime@64 pr_cutime@80 pr_cstime@96 pr_reg@112 pr_fpvalid@328
+elf_siginfo 12 4 si_signo@0 si_code@4 si_errno@8
+entry 16 8 key@0 data@8
+epoll_data 8 8 ptr@0 fd@0 u32@0 u64@0
+epoll_data_t 8 8 ptr@0 fd@0 u32@0 u64@0
+epoll_event 12 1 events@0 data@4
+ether_addr 6 1 ether_addr_octet@0
+ether_arp 28 2 ea_hdr@0 arp_sha@8 arp_spa@14 arp_tha@18 arp_tpa@24
+ether_header 14 2 ether_dhost@0 ether_shost@6 ether_type@12
+ethhdr 14 2 h_dest@0 h_source@6 h_proto@12
+eventfd_t 8 8
+f_owner_ex 8 4 type@0 pid@4
+fanotify_event_info_fid 12 4 hdr@0 fsid@4 handle@12
+fanotify_event_info_header 4 2 info_type@0 pad@1 len@2
+fanotify_event_metadata 24 8 event_len@0 vers@4 reserved@5 metadata_len@6 mask@8 fd@16 pid@20
+fanotify_response 8 4 fd@0 response@4
+fd_mask 8 8
+fd_set 128 8 fds_bits@0
+file_handle 8 4 handle_bytes@0 handle_type@4 f_handle@8
+fpos_t 16 8
+fsid_t 8 4
+glob_t 72 8 gl_pathc@0 gl_pathv@8 gl_offs@16
+group 32 8 gr_name@0 gr_passwd@8 gr_gid@16 gr_mem@24
+group_filter 272 8 gf_interface@0 gf_group@8 gf_fmode@136 gf_numsrc@140 gf_slist@144
+group_req 136 8 gr_interface@0 gr_group@8
+group_source_req 264 8 gsr_interface@0 gsr_group@8 gsr_source@136
+hostent 32 8 h_name@0 h_aliases@8 h_addrtype@16 h_length@20 h_addr_list@24
+hsearch_data 16 8
+icmp 28 4 icmp_type@0 icmp_code@1 icmp_cksum@2 icmp_hun@4 icmp_dun@8
+icmp6_filter 32 4 icmp6_filt@0
+icmp6_hdr 8 4 icmp6_type@0 icmp6_code@1 icmp6_cksum@2 icmp6_dataun@4
+icmp6_router_renum 16 4 rr_hdr@0 rr_segnum@8 rr_flags@9 rr_maxdelay@10 rr_reserved@12
+icmp_ra_addr 8 4 ira_addr@0 ira_preference@4
+icmphdr 8 4 type@0 code@1 checksum@2 un@4
+iconv_t 8 8
+idtype_t 4 4
+ifaddr 48 8 ifa_addr@0 ifa_ifu@16 ifa_ifp@32 ifa_next@40
+ifaddrs 56 8 ifa_next@0 ifa_name@8 ifa_flags@16 ifa_addr@24 ifa_netmask@32 ifa_ifu@40 ifa_data@48
+ifconf 16 8 ifc_len@0 ifc_ifcu@8
+ifmap 24 8 mem_start@0 mem_end@8 base_addr@16 irq@18 dma@19 port@20
+ifreq 40 8 ifr_ifrn@0 ifr_ifru@16
+igmp 8 4 igmp_type@0 igmp_code@1 igmp_cksum@2 igmp_group@4
+imaxdiv_t 16 8 quot@0 rem@8
+in6_addr 16 4
+in6_pktinfo 20 4 ipi6_addr@0 ipi6_ifindex@16
+in6_rtmsg 80 8 rtmsg_dst@0 rtmsg_src@16 rtmsg_gateway@32 rtmsg_type@48 rtmsg_dst_len@52 rtmsg_src_len@54 rtmsg_metric@56 rtmsg_info@64 rtmsg_flags@72 rtmsg_ifindex@76
+in_addr 4 4 s_addr@0
+in_addr_t 4 4
+in_pktinfo 12 4 ipi_ifindex@0 ipi_spec_dst@4 ipi_addr@8
+in_port_t 2 2
+inotify_event 16 4 wd@0 mask@4 cookie@8 len@12 name@16
+int_fast64_t 8 8
+int_fast8_t 1 1
+int_least16_t 2 2
+int_least32_t 4 4
+int_least64_t 8 8
+int_least8_t 1 1
+ip 20 4 ip_tos@1 ip_len@2 ip_id@4 ip_off@6 ip_ttl@8 ip_p@9 ip_sum@10 ip_src@12 ip_dst@16
+ip6_dest 2 1 ip6d_nxt@0 ip6d_len@1
+ip6_ext 2 1 ip6e_nxt@0 ip6e_len@1
+ip6_frag 8 4 ip6f_nxt@0 ip6f_reserved@1 ip6f_offlg@2 ip6f_ident@4
+ip6_hbh 2 1 ip6h_nxt@0 ip6h_len@1
+ip6_hdr 40 4 ip6_ctlun@0 ip6_src@8 ip6_dst@24
+ip6_mtuinfo 32 4 ip6m_addr@0 ip6m_mtu@28
+ip6_opt 2 1 ip6o_type@0 ip6o_len@1
+ip6_opt_jumbo 6 1 ip6oj_type@0 ip6oj_len@1 ip6oj_jumbo_len@2
+ip6_opt_nsap 4 1 ip6on_type@0 ip6on_len@1 ip6on_src_nsap_len@2 ip6on_dst_nsap_len@3
+ip6_opt_router 4 1 ip6or_type@0 ip6or_len@1 ip6or_value@2
+ip6_opt_tunnel 3 1 ip6ot_type@0 ip6ot_len@1 ip6ot_encap_limit@2
+ip6_rthdr 4 1 ip6r_nxt@0 ip6r_len@1 ip6r_type@2 ip6r_segleft@3
+ip6_rthdr0 8 4 ip6r0_nxt@0 ip6r0_len@1 ip6r0_type@2 ip6r0_segleft@3 ip6r0_reserved@4 ip6r0_slmap@5 ip6r0_addr@8
+ip_mreq 8 4 imr_multiaddr@0 imr_interface@4
+ip_mreq_source 12 4 imr_multiaddr@0 imr_interface@4 imr_sourceaddr@8
+ip_mreqn 12 4 imr_multiaddr@0 imr_address@4 imr_ifindex@8
+ip_msfilter 20 4 imsf_multiaddr@0 imsf_interface@4 imsf_fmode@8 imsf_numsrc@12 imsf_slist@16
+ip_opts 44 4 ip_dst@0 ip_opts@4
+ip_timestamp 40 4 ipt_code@0 ipt_len@1 ipt_ptr@2 data@4
+iphdr 20 4 tos@1 tot_len@2 id@4 frag_off@6 ttl@8 protocol@9 check@10 saddr@12 daddr@16
+ipv6_mreq 20 4 ipv6mr_multiaddr@0 ipv6mr_interface@16
+itimerspec 32 8 it_interval@0 it_value@16
+itimerval 32 8 it_interval@0 it_value@16
+jmp_buf 200 8
+lastlog 296 8 ll_time@0 ll_line@8 ll_host@40
+lconv 96 8 decimal_point@0 thousands_sep@8 grouping@16 int_curr_symbol@24 currency_symbol@32 mon_decimal_point@40 mon_thousands_sep@48 mon_grouping@56 positive_sign@64 negative_sign@72 int_frac_digits@80 frac_digits@81 p_cs_precedes@82 p_sep_by_space@83 n_cs_precedes@84 n_sep_by_space@85 p_sign_posn@86 n_sign_posn@87 int_p_cs_precedes@88 int_p_sep_by_space@89 int_n_cs_precedes@90 int_n_sep_by_space@91 int_p_sign_posn@92 int_n_sign_posn@93
+ldiv_t 16 8 quot@0 rem@8
+linger 8 4 l_onoff@0 l_linger@4
+link_map 40 8 l_addr@0 l_name@8 l_ld@16 l_next@24 l_prev@32
+lldiv_t 16 8 quot@0 rem@8
+lwpid_t 4 4
+mld_hdr 24 4 mld_icmp6_hdr@0 mld_addr@8
+mmsghdr 64 8 msg_hdr@0 msg_len@56
+mntent 40 8 mnt_fsname@0 mnt_dir@8 mnt_type@16 mnt_opts@24 mnt_freq@32 mnt_passno@36
+mq_attr 64 8 mq_flags@0 mq_maxmsg@8 mq_msgsize@16 mq_curmsgs@24
+mqd_t 4 4
+msgbuf 16 8 mtype@0 mtext@8
+msghdr 56 8 msg_name@0 msg_namelen@8 msg_iov@16 msg_iovlen@24 msg_control@32 msg_controllen@40 msg_flags@48
+msginfo 32 4 msgpool@0 msgmap@4 msgmax@8 msgmnb@12 msgmni@16 msgssz@20 msgtql@24 msgseg@28
+msglen_t 8 8
+msgqnum_t 8 8
+mt_tape_info 16 8 t_type@0 t_name@8
+mtconfiginfo 48 8 mt_type@0 ifc_type@8 irqnr@16 dmanr@18 port@20 debug@24 reserved@34
+mtget 48 8 mt_type@0 mt_resid@8 mt_dsreg@16 mt_gstat@24 mt_erreg@32 mt_fileno@40 mt_blkno@44
+mtop 8 4 mt_op@0 mt_count@4
+mtpos 8 8 mt_blkno@0
+n_long 4 4
+n_short 2 2
+n_time 4 4
+nd_neighbor_advert 24 4 nd_na_hdr@0 nd_na_target@8
+nd_neighbor_solicit 24 4 nd_ns_hdr@0 nd_ns_target@8
+nd_opt_adv_interval 8 4 nd_opt_adv_interval_type@0 nd_opt_adv_interval_len@1 nd_opt_adv_interval_reserved@2 nd_opt_adv_interval_ival@4
+nd_opt_hdr 2 1 nd_opt_type@0 nd_opt_len@1
+nd_opt_home_agent_info 8 2 nd_opt_home_agent_info_type@0 nd_opt_home_agent_info_len@1 nd_opt_home_agent_info_reserved@2 nd_opt_home_agent_info_preference@4 nd_opt_home_agent_info_lifetime@6
+nd_opt_mtu 8 4 nd_opt_mtu_type@0 nd_opt_mtu_len@1 nd_opt_mtu_reserved@2 nd_opt_mtu_mtu@4
+nd_opt_prefix_info 32 4 nd_opt_pi_type@0 nd_opt_pi_len@1 nd_opt_pi_prefix_len@2 nd_opt_pi_flags_reserved@3 nd_opt_pi_valid_time@4 nd_opt_pi_preferred_time@8 nd_opt_pi_reserved2@12 nd_opt_pi_prefix@16
+nd_opt_rd_hdr 8 4 nd_opt_rh_type@0 nd_opt_rh_len@1 nd_opt_rh_reserved1@2 nd_opt_rh_reserved2@4
+nd_redirect 40 4 nd_rd_hdr@0 nd_rd_target@8 nd_rd_dst@24
+nd_router_advert 16 4 nd_ra_hdr@0 nd_ra_reachable@8 nd_ra_retransmit@12
+nd_router_solicit 8 4 nd_rs_hdr@0
+netent 24 8 n_name@0 n_aliases@8 n_addrtype@16 n_net@20
+nfds_t 8 8
+nl_catd 8 8
+nl_item 4 4
+ns_cert_types 4 4
+ns_class 4 4
+ns_flag 4 4
+ns_key_types 4 4
+ns_msg 80 8 _msg@0 _eom@8 _id@16 _flags@18 _counts@20 _sections@32 _sect@64 _rrnum@68 _msg_ptr@72
+ns_opcode 4 4
+ns_rcode 4 4
+ns_rr 1048 8 name@0 type@1026 rr_class@1028 ttl@1032 rdlength@1036 rdata@1040
+ns_sect 4 4
+ns_tcp_tsig_state 544 8 counter@0 key@8 ctx@16 sig@24 siglen@536
+ns_tsig_key 2072 8 name@0 alg@1025 data@2056 len@2064
+ns_type 4 4
+ns_update_operation 4 4
+ntptimeval 32 8 time@0 maxerror@16 esterror@24
+once_flag 4 4
+option 32 8 name@0 has_arg@8 flag@16 val@24
+packet_mreq 16 4 mr_ifindex@0 mr_type@4 mr_alen@6 mr_address@8
+passwd 48 8 pw_name@0 pw_passwd@8 pw_uid@16 pw_gid@20 pw_gecos@24 pw_dir@32 pw_shell@40
+pollfd 8 4 fd@0 events@4 revents@6
+posix_spawn_file_actions_t 80 8
+posix_spawnattr_t 336 8
+prctl_mm_map 104 8 start_code@0 end_code@8 start_data@16 end_data@24 start_brk@32 brk@40 start_stack@48 arg_start@56 arg_end@64 env_start@72 env_end@80 auxv@88 auxv_size@96 exe_fd@100
+prfpregset_t 512 8 cwd@0 swd@2 ftw@4 fop@6 rip@8 rdp@16 mxcsr@24 mxcr_mask@28 st_space@32 xmm_space@160 padding@416
+prgregset_t 216 8
+protoent 24 8 p_name@0 p_aliases@8 p_proto@16
+prpsinfo_t 136 8 pr_state@0 pr_sname@1 pr_zomb@2 pr_nice@3 pr_flag@8 pr_uid@16 pr_gid@20 pr_pid@24 pr_ppid@28 pr_pgrp@32 pr_sid@36 pr_fname@40 pr_psargs@56
+prstatus_t 336 8 pr_info@0 pr_cursig@12 pr_sigpend@16 pr_sighold@24 pr_pid@32 pr_ppid@36 pr_pgrp@40 pr_sid@44 pr_utime@48 pr_stime@64 pr_cutime@80 pr_cstime@96 pr_reg@112 pr_fpvalid@328
+psaddr_t 8 8
+qelem 24 8 q_forw@0 q_back@8 q_data@16
+quad_t 8 8
+r_debug 40 8 r_version@0 r_map@8 r_brk@16 r_state@24 r_ldbase@32
+re_pattern_buffer 64 8 re_nsub@0
+regex_t 64 8 re_nsub@0
+regmatch_t 16 8 rm_so@0 rm_eo@8
+res_state 8 8
+res_sym 24 8 number@0 name@8 humanname@16
+rlim_t 8 8
+rlimit 16 8 rlim_cur@0 rlim_max@8
+rr_pco_match 24 4 rpm_code@0 rpm_len@1 rpm_ordinal@2 rpm_matchlen@3 rpm_minlen@4 rpm_maxlen@5 rpm_reserved@6 rpm_prefix@8
+rr_pco_use 32 4 rpu_uselen@0 rpu_keeplen@1 rpu_ramask@2 rpu_raflags@3 rpu_vltime@4 rpu_pltime@8 rpu_flags@12 rpu_prefix@16
+rr_result 24 4 rrr_flags@0 rrr_ordinal@2 rrr_matchedlen@3 rrr_ifid@4 rrr_prefix@8
+rtentry 120 8 rt_pad1@0 rt_dst@8 rt_gateway@24 rt_genmask@40 rt_flags@56 rt_pad2@58 rt_pad3@64 rt_tos@72 rt_class@73 rt_pad4@74 rt_metric@80 rt_dev@88 rt_mtu@96 rt_window@104 rt_irtt@112
+rusage 272 8 ru_utime@0 ru_stime@16 ru_maxrss@32 ru_ixrss@40 ru_idrss@48 ru_isrss@56 ru_minflt@64 ru_majflt@72 ru_nswap@80 ru_inblock@88 ru_oublock@96 ru_msgsnd@104 ru_msgrcv@112 ru_nsignals@120 ru_nvcsw@128 ru_nivcsw@136
+sched_param 48 8 sched_priority@0
+sem_t 32 4
+sembuf 6 2 sem_num@0 sem_op@2 sem_flg@4
+seminfo 40 4 semmap@0 semmni@4 semmns@8 semmnu@12 semmsl@16 semopm@20 semume@24 semusz@28 semvmx@32 semaem@36
+servent 32 8 s_name@0 s_aliases@8 s_port@16 s_proto@24
+sg_header 36 4 pack_len@0 reply_len@4 pack_id@8 result@12 sense_buffer@20
+sg_io_hdr 88 8 interface_id@0 dxfer_direction@4 cmd_len@8 mx_sb_len@9 iovec_count@10 dxfer_len@12 dxferp@16 cmdp@24 sbp@32 timeout@40 flags@44 pack_id@48 usr_ptr@56 status@64 masked_status@65 msg_status@66 sb_len_wr@67 host_status@68 driver_status@70 resid@72 duration@76 info@80
+sg_io_hdr_t 88 8 interface_id@0 dxfer_direction@4 cmd_len@8 mx_sb_len@9 iovec_count@10 dxfer_len@12 dxferp@16 cmdp@24 sbp@32 timeout@40 flags@44 pack_id@48 usr_ptr@56 status@64 masked_status@65 msg_status@66 sb_len_wr@67 host_status@68 driver_status@70 resid@72 duration@76 info@80
+sg_iovec 16 8 iov_base@0 iov_len@8
+sg_iovec_t 16 8 iov_base@0 iov_len@8
+sg_req_info 24 8 req_state@0 orphan@1 sg_io_owned@2 problem@3 pack_id@4 usr_ptr@8 duration@16 unused@20
+sg_req_info_t 24 8 req_state@0 orphan@1 sg_io_owned@2 problem@3 pack_id@4 usr_ptr@8 duration@16 unused@20
+sg_scsi_id 32 4 host_no@0 channel@4 scsi_id@8 lun@12 scsi_type@16 h_cmd_per_lun@20 d_queue_depth@22 unused@24
+shmatt_t 8 8
+sig_atomic_t 4 4
+sig_t 8 8
+sigevent 64 8 sigev_value@0 sigev_signo@8 sigev_notify@12
+sighandler_t 8 8
+siginfo_t 128 8 si_signo@0 si_errno@4 si_code@8
+sigjmp_buf 200 8
+signalfd_siginfo 128 8 ssi_signo@0 ssi_errno@4 ssi_code@8 ssi_pid@12 ssi_uid@16 ssi_fd@20 ssi_tid@24 ssi_band@28 ssi_overrun@32 ssi_trapno@36 ssi_status@40 ssi_int@44 ssi_ptr@48 ssi_utime@56 ssi_stime@64 ssi_addr@72 ssi_addr_lsb@80 ssi_syscall@84 ssi_call_addr@88 ssi_arch@96
+sigval 8 8 sival_int@0 sival_ptr@0
+sockaddr 16 2 sa_family@0 sa_data@2
+sockaddr_in 16 4 sin_family@0 sin_port@2 sin_addr@4 sin_zero@8
+sockaddr_in6 28 4 sin6_family@0 sin6_port@2 sin6_flowinfo@4 sin6_addr@8 sin6_scope_id@24
+sockaddr_ll 20 4 sll_family@0 sll_protocol@2 sll_ifindex@4 sll_hatype@8 sll_pkttype@10 sll_halen@11 sll_addr@12
+sockaddr_storage 128 8 ss_family@0
+sockaddr_un 110 2 sun_family@0 sun_path@2
+speed_t 4 4
+spwd 72 8 sp_namp@0 sp_pwdp@8 sp_lstchg@16 sp_min@24 sp_max@32 sp_warn@40 sp_inact@48 sp_expire@56 sp_flag@64
+stack_t 24 8 ss_sp@0 ss_flags@8 ss_size@16
+statx_timestamp 16 8 tv_sec@0 tv_nsec@8
+std::any 32 8
+std::array<char, 3> 3 1
+std::atomic<int> 4 4
+std::atomic<std::shared_ptr<int>*> 8 8
+std::atomic_flag 1 1
+std::bad_alloc 8 8
+std::barrier<> 40 8
+std::bitset<70> 16 8
+std::chrono::system_clock::time_point 8 8
+std::chrono::year_month_day 4 2
+std::condition_variable 48 8
+std::condition_variable_any 64 8
+std::counting_semaphore<8> 8 8
+std::ctype<char> 32 8
+std::deque<int> 48 8 @40
+std::enable_shared_from_this<int> 16 8
+std::error_code 16 8
+std::exception 8 8
+std::exception_ptr 8 8
+std::expected<int, std::string> 32 8
+std::expected<void, int> 8 4
+std::filebuf 168 8
+std::filesystem::directory_entry 80 16
+std::filesystem::directory_iterator 16 8
+std::filesystem::file_status 8 4
+std::filesystem::filesystem_error 48 8
+std::filesystem::path 24 8
+std::filesystem::path::iterator 56 8
+std::format_args 24 8 @8
+std::format_context 48 8
+std::format_string<int> 16 8
+std::forward_list<int> 8 8 @0
+std::from_chars_result 16 8 ptr@0 ec@8
+std::fstream 344 8
+std::function<int(std::string, int)> 48 16
+std::function<void()> 48 16
+std::future<int> 8 8
+std::ifstream 336 8
+std::ios 152 8
+std::ios_base 136 8
+std::iostream 176 8
+std::istream 168 8
+std::istringstream 272 8
+std::jthread 16 8
+std::latch 8 8
+std::list<int> 24 8 @16
+std::locale 8 8
+std::locale::facet 16 8
+std::map<int, int>::iterator 8 8
+std::map<int, int>::node_type 16 8
+std::map<int, std::string> 24 8
+std::mt19937 2504 8
+std::mt19937_64 2504 8
+std::multimap<int, int> 24 8
+std::mutex 40 8
+std::normal_distribution<double> 32 8
+std::numpunct<char> 48 8
+std::ofstream 328 8
+std::once_flag 8 8
+std::optional<int> 8 4 @0
+std::optional<std::string> 32 8 @0
+std::ostream 160 8
+std::ostringstream 264 8
+std::packaged_task<int()> 64 16
+std::pair<char, int> 8 4 first@0 second@4
+std::pmr::monotonic_buffer_resource 48 8
+std::pmr::polymorphic_allocator<int> 8 8
+std::pmr::string 32 8 @0
+std::pmr::unsynchronized_pool_resource 40 8
+std::priority_queue<int> 32 8 c@0 comp@24
+std::promise<std::string> 8 8
+std::queue<int> 48 8 c@0
+std::random_device 4 4
+std::recursive_mutex 40 8
+std::regex 64 8
+std::runtime_error 16 8
+std::set<int> 24 8
+std::shared_mutex 144 8
+std::shared_ptr<int> 16 8
+std::shared_timed_mutex 144 8
+std::smatch 112 8
+std::span<int, 4> 8 8
+std::span<int> 16 8
+std::sregex_iterator 144 8
+std::stop_source 8 8
+std::streambuf 64 8
+std::string 24 8 @0
+std::string_view 16 8
+std::stringbuf 104 8
+std::stringstream 280 8
+std::system_error 32 8
+std::thread 8 8
+std::timed_mutex 96 8
+std::tuple<char, int, double> 16 8
+std::type_index 8 8
+std::u8string 24 8 @0
+std::unique_lock<std::mutex> 16 8
+std::unique_ptr<int, void (*)(int*)> 16 8 @0
+std::unique_ptr<int> 8 8 @0
+std::unordered_map<int, int> 40 8
+std::unordered_set<std::string> 40 8
+std::variant<int, std::string> 32 8
+std::vector<bool> 24 8 @16
+std::vector<int> 24 8 @16
+std::vector<std::string> 24 8 @16
+std::weak_ptr<int> 16 8
+std::wstring 24 8 @0
+str_list 16 8 sl_nmods@0 sl_modlist@8
+str_mlist 9 1 l_name@0
+strbuf 16 8 maxlen@0 len@4 buf@8
+strfdinsert 48 8 ctlbuf@0 databuf@16 flags@32 fildes@36 offset@40
+strioctl 24 8 ic_cmd@0 ic_timout@4 ic_len@8 ic_dp@16
+strpeek 40 8 ctlbuf@0 databuf@16 flags@32
+strrecvfd 20 4 fd@0 uid@4 gid@8
+tcflag_t 4 4
+tcp_diag_md5sig 100 4 tcpm_family@0 tcpm_prefixlen@1 tcpm_keylen@2 tcpm_addr@4 tcpm_key@20
+tcp_fastopen_client_fail 4 4
+tcp_info 232 8 tcpi_state@0 tcpi_ca_state@1 tcpi_retransmits@2 tcpi_probes@3 tcpi_backoff@4 tcpi_options@5 tcpi_rto@8 tcpi_ato@12 tcpi_snd_mss@16 tcpi_rcv_mss@20 tcpi_unacked@24 tcpi_sacked@28 tcpi_lost@32 tcpi_retrans@36 tcpi_fackets@40 tcpi_last_data_sent@44 tcpi_last_ack_sent@48 tcpi_last_data_recv@52 tcpi_last_ack_recv@56 tcpi_pmtu@60 tcpi_rcv_ssthresh@64 tcpi_rtt@68 tcpi_rttvar@72 tcpi_snd_ssthresh@76 tcpi_snd_cwnd@80 tcpi_advmss@84 tcpi_reordering@88 tcpi_rcv_rtt@92 tcpi_rcv_space@96 tcpi_total_retrans@100 tcpi_pacing_rate@104 tcpi_max_pacing_rate@112 tcpi_bytes_acked@120 tcpi_bytes_received@128 tcpi_segs_out@136 tcpi_segs_in@140 tcpi_notsent_bytes@144 tcpi_min_rtt@148 tcpi_data_segs_in@152 tcpi_data_segs_out@156 tcpi_delivery_rate@160 tcpi_busy_time@168 tcpi_rwnd_limited@176 tcpi_sndbuf_limited@184 tcpi_delivered@192 tcpi_delivered_ce@196 tcpi_bytes_sent@200 tcpi_bytes_retrans@208 tcpi_dsack_dups@216 tcpi_reord_seen@220 tcpi_rcv_ooopack@224 tcpi_snd_wnd@228
+tcp_md5sig 216 8 tcpm_addr@0 tcpm_flags@128 tcpm_prefixlen@129 tcpm_keylen@130 tcpm_ifindex@132 tcpm_key@136
+tcp_repair_window 20 4 snd_wl1@0 snd_wnd@4 max_window@8 rcv_wnd@12 rcv_wup@16
+tcp_seq 4 4
+tcp_zerocopy_receive 64 8 address@0 length@8 recv_skip_hint@12 inq@16 err@20 copybuf_address@24 copybuf_len@32 flags@36 msg_control@40 msg_controllen@48 msg_flags@56 reserved@60
+tcphdr 20 4 @0
+tftphdr 6 2 th_opcode@0 th_u@2 th_data@4
+thrd_start_t 8 8
+thrd_t 8 8
+timeb 16 8 time@0 millitm@8 timezone@10 dstflag@12
+timestamp 40 4 len@0 ptr@1 data@4
+timex 208 8 modes@0 offset@8 freq@16 maxerror@24 esterror@32 status@40 constant@48 precision@56 tolerance@64 time@72 tick@88 ppsfreq@96 jitter@104 shift@112 stabil@120 jitcnt@128 calcnt@136 errcnt@144 stbcnt@152 tai@160
+tm 56 8 tm_sec@0 tm_min@4 tm_hour@8 tm_mday@12 tm_mon@16 tm_year@20 tm_wday@24 tm_yday@28 tm_isdst@32 tm_gmtoff@40 tm_zone@48
+tms 32 8 tms_utime@0 tms_stime@8 tms_cutime@16 tms_cstime@24
+tss_dtor_t 8 8
+tss_t 4 4
+u_char 1 1
+u_int 4 4
+u_int16_t 2 2
+u_int32_t 4 4
+u_int8_t 1 1
+u_long 8 8
+u_quad_t 8 8
+u_short 2 2
+ucred 12 4 pid@0 uid@4 gid@8
+udphdr 8 2 source@0 dest@2 len@4 check@6
+uint 4 4
+uint_fast64_t 8 8
+uint_fast8_t 1 1
+uint_least16_t 2 2
+uint_least32_t 4 4
+uint_least64_t 8 8
+uint_least8_t 1 1
+ulong 8 8
+ushort 2 2
+utimbuf 16 8 actime@0 modtime@8
+utmpx 400 8 ut_type@0 ut_pid@4 ut_line@8 ut_id@40 ut_user@44 ut_host@76 ut_exit@332 ut_session@336 ut_tv@344 ut_addr_v6@360
+utsname 390 1 sysname@0 nodename@65 release@130 version@195 machine@260 domainname@325
+wctrans_t 8 8
+wordexp_t 24 8 we_wordc@0 we_wordv@8 we_offs@16

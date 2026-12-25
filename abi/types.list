@@ -1,0 +1,115 @@
+# The types of the C++ library whose size and alignment the ledger holds (layouts.txt), by the names a program
+# uses, and the headers that have them (docs/abi.md). The types of the C headers are read from the headers.
+<algorithm> <any> <array> <atomic> <barrier> <bitset> <charconv> <chrono> <condition_variable> <deque>
+<exception> <expected> <filesystem> <format> <forward_list> <fstream> <functional> <future> <iostream> <latch>
+<list> <locale> <map> <memory> <memory_resource> <mutex> <optional> <queue> <random> <regex> <semaphore> <set>
+<shared_mutex> <span> <sstream> <stop_token> <string> <string_view> <system_error> <thread> <tuple>
+<typeindex> <unordered_map> <unordered_set> <variant> <vector> <cstdio>
+
+std::string
+std::wstring
+std::u8string
+std::string_view
+std::vector<int>
+std::vector<bool>
+std::vector<std::string>
+std::deque<int>
+std::list<int>
+std::forward_list<int>
+std::map<int, std::string>
+std::set<int>
+std::multimap<int, int>
+std::unordered_map<int, int>
+std::unordered_set<std::string>
+std::map<int, int>::node_type
+std::map<int, int>::iterator
+std::array<char, 3>
+std::optional<int>
+std::optional<std::string>
+std::variant<int, std::string>
+std::any
+std::tuple<char, int, double>
+std::pair<char, int>
+std::expected<int, std::string>
+std::expected<void, int>
+std::bitset<70>
+std::unique_ptr<int>
+std::unique_ptr<int, void (*)(int*)>
+std::shared_ptr<int>
+std::weak_ptr<int>
+std::enable_shared_from_this<int>
+std::function<void()>
+std::function<int(std::string, int)>
+std::mutex
+std::recursive_mutex
+std::timed_mutex
+std::shared_mutex
+std::shared_timed_mutex
+std::condition_variable
+std::condition_variable_any
+std::unique_lock<std::mutex>
+std::thread
+std::jthread
+std::stop_source
+std::once_flag
+std::counting_semaphore<8>
+std::latch
+std::barrier<>
+std::future<int>
+std::promise<std::string>
+std::packaged_task<int()>
+std::atomic<int>
+std::atomic_flag
+std::atomic<std::shared_ptr<int>*>
+std::ios_base
+std::ios
+std::ostream
+std::istream
+std::iostream
+std::streambuf
+std::filebuf
+std::ifstream
+std::ofstream
+std::fstream
+std::stringbuf
+std::stringstream
+std::ostringstream
+std::istringstream
+std::locale
+std::locale::facet
+std::ctype<char>
+std::numpunct<char>
+std::exception
+std::runtime_error
+std::system_error
+std::filesystem::filesystem_error
+std::error_code
+std::exception_ptr
+std::type_index
+std::bad_alloc
+std::filesystem::path
+std::filesystem::path::iterator
+std::filesystem::directory_entry
+std::filesystem::directory_iterator
+std::filesystem::file_status
+std::regex
+std::smatch
+std::sregex_iterator
+std::mt19937
+std::mt19937_64
+std::random_device
+std::normal_distribution<double>
+std::pmr::monotonic_buffer_resource
+std::pmr::unsynchronized_pool_resource
+std::pmr::string
+std::pmr::polymorphic_allocator<int>
+std::format_context
+std::format_args
+std::format_string<int>
+std::chrono::system_clock::time_point
+std::chrono::year_month_day
+std::from_chars_result
+std::priority_queue<int>
+std::span<int>
+std::span<int, 4>
+std::queue<int>

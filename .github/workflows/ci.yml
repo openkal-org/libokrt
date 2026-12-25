@@ -1,0 +1,127 @@
+name: CI
+
+# What this workflow asserts about the library (docs/abi.md).
+#
+#   library   The three architectures are built on one machine and their packages are one. The ledger holds:
+#             the library offers its names under their nodes and nothing else, and its headers state the
+#             recorded facts. A small library over it stays small.
+#   run       THE SAME BYTES run on every system of their architecture: the test images of this release, with
+#             its library and with a later one made for the test, and those of every release before it.
+#
+# Before a release of the family the versions of the branches of one name are taken from those branches
+# (openkal's tools/unreleased.py), and okrun is the one openkal-image's pull request packed.
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_call:
+  workflow_dispatch:
+    inputs:
+      mcpp:
+        description: a release of mcpp, or run:<number> for a candidate
+        default: ''
+
+permissions:
+  contents: read
+  actions: read
+
+env:
+  MCPP_VERSION: ${{ inputs.mcpp || '2026.12.24.1' }}
+  LLVM: 23.1.3
+  # The first okrun whose loader has the operations the shared library asks for (oki_*).
+  OKRUN_VERSION: 0.10.0
+
+jobs:
+  library:
+    name: the library, its packages and its ledger
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with: { fetch-depth: 0 }   # the ledger of the release before
+      - uses: mcpp-community/setup-mcpp@v1
+        with:
+          version: ${{ env.MCPP_VERSION }}
+          toolchains: llvm ${{ env.LLVM }}
+      - run: mcpp toolchain default "llvm@$LLVM"
+      - name: What the branches of this name hold and the index does not list yet
+        if: github.event_name == 'pull_request'
+        run: |
+          at="https://raw.githubusercontent.com/openkal-org/openkal/$GITHUB_HEAD_REF/tools/unreleased.py"
+          git ls-remote --exit-code --heads https://github.com/openkal-org/openkal.git "$GITHUB_HEAD_REF" > /dev/null || { [ $? = 2 ] && echo "openkal has no branch of this name" && exit 0; exit 1; }
+          curl -fsSL --retry 5 --retry-all-errors "$at" -o "$RUNNER_TEMP/unreleased.py"
+          python3 "$RUNNER_TEMP/unreleased.py" "$GITHUB_HEAD_REF"
+      - name: The library for each architecture, and its packages
+        run: |
+          tools/dist.sh
+          cat dist/contents.txt | grep -v '^  include/'
+      - name: The test images
+        run: for arch in x86_64 aarch64; do tests/build.sh "$arch"; done
+      - name: The ledger
+        run: for arch in x86_64 aarch64; do tools/ledger.sh check "$arch"; done
+      - name: A small library stays small
+        run: |
+          # As a package carries them, without what a debugger alone reads: a C library, and one that takes
+          # and returns strings.
+          okld=$(mcpp self env --target x86_64-openkal --format json | jq -r .data.tools.okld)
+          for arch in x86_64 aarch64; do
+            for limit in libadd:16384 libwords:307200; do
+              cp "out/$arch/${limit%:*}.okso" small.okso
+              "$okld" debug-split small.okso -o "$RUNNER_TEMP/debug" > /dev/null
+              size=$(stat -c %s small.okso)
+              echo "$arch ${limit%:*}: $size bytes of ${limit#*:}"
+              [ "$size" -le "${limit#*:}" ] || { echo "::error::${limit%:*}.okso for $arch has grown"; exit 1; }
+            done
+          done
+          rm small.okso
+      - uses: actions/upload-artifact@v4
+        with: { name: dist, path: dist/, if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        with: { name: tests, path: out/, if-no-files-found: error }
+      - uses: actions/upload-artifact@v4
+        with: { name: debug, path: target/*-openkal/*/debug/, include-hidden-files: true, if-no-files-found: error }
+
+  run:
+    name: the same bytes on ${{ matrix.system }}
+    needs: library
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 30
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { system: linux-x86_64,   os: ubuntu-24.04,     arch: x86_64 }
+          - { system: linux-aarch64,  os: ubuntu-24.04-arm, arch: aarch64 }
+          - { system: macos-aarch64,  os: macos-15,         arch: aarch64 }
+          - { system: windows-x86_64, os: windows-2022,     arch: x86_64 }
+    defaults:
+      run:
+        shell: bash
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GITHUB_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with: { name: tests, path: out }
+      - name: okrun
+        run: |
+          at="$RUNNER_TEMP/okrun"; mkdir -p "$at"
+          python=python3; [ "$RUNNER_OS" = Windows ] && python=python
+          script="https://raw.githubusercontent.com/openkal-org/openkal/${GITHUB_HEAD_REF:-main}/tools/unreleased.py"
+          if [ -n "$GITHUB_HEAD_REF" ] && git ls-remote --exit-code --heads https://github.com/openkal-org/openkal.git "$GITHUB_HEAD_REF" > /dev/null; then
+            curl -fsSL --retry 5 --retry-all-errors "$script" -o "$RUNNER_TEMP/unreleased.py"
+            "$python" "$RUNNER_TEMP/unreleased.py" "$GITHUB_HEAD_REF" --okrun "$at"
+          else
+            gh release download "$OKRUN_VERSION" -R openkal-org/openkal-image -p "okrun-*-${{ matrix.system }}.zip" -D "$at"
+            unzip -q "$at"/okrun-*.zip -d "$at"
+          fi
+          okrun=$(find "$at" -type f \( -path '*/bin/okrun' -o -name okrun.exe \) | head -1)
+          [ -n "$okrun" ] || { echo "::error::the package of okrun has no okrun"; exit 1; }
+          "$okrun" --version
+          echo "OKRUN=$okrun" >> "$GITHUB_ENV"
+      - name: The images of this release
+        run: tests/run.sh "$OKRUN" "out/${{ matrix.arch }}"
+      - name: The images of the releases before it
+        run: tests/earlier.sh "$OKRUN" "${{ matrix.arch }}" "out/${{ matrix.arch }}/libokrt.okso"

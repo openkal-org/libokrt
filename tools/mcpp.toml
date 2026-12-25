@@ -1,0 +1,16 @@
+[package]
+namespace   = "mcpplibs"
+name        = "libokrt-tools"
+version     = "1.0.0"
+description = "Puts together libokrt's packages from a build of it: the archives, the headers, the module sources, the manifest and the licences."
+license     = "Apache-2.0"
+authors     = ["mcpplibs"]
+repo        = "https://github.com/openkal-org/libokrt"
+
+[dependencies]
+nlohmann.json = "3.12.0"
+mcpplibs.os   = "0.4.22"
+
+[targets.okrt-package]
+kind = "bin"
+main = "src/package.cpp"

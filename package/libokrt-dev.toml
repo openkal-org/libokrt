@@ -1,0 +1,45 @@
+# The standard library of the openkal target, for builds: a base package (mcpp SPEC-002,
+# section 2.5), which a platform names as the target's `sysroot'. Made by libokrt's build.
+[package]
+name        = "libokrt-dev"
+version     = "1.0.0"
+description = "The C and C++ standard library of openkal's images, for builds: headers, module sources, and the library as an archive and as an image."
+license     = "Apache-2.0"
+license_files = ["licenses/*.txt"]
+repo        = "https://github.com/openkal-org/libokrt"
+standard    = "c++23"
+provides    = ["hosted-standard-library", "mcpp:c-abi=musl", "mcpp:c++-abi=libc++", "mcpp:compiler-runtime=compiler-rt"]
+
+@c-abi@
+
+@c-abi-absent@
+
+[build]
+sources           = []
+include_dirs      = ["include/c++/port", "include/c++/v1", "include/unwind", "include/okm", "include"]
+std-module        = "share/libc++/std.cppm"
+std-compat-module = "share/libc++/std.compat.cppm"
+std-module-flags  = ["--no-default-config", "--rtlib=compiler-rt", "-nostdinc", "-nostdinc++", "-D_GNU_SOURCE", "-I", "share/libc++"]
+
+[target.'cfg(arch = "x86_64")'.build]
+include_dirs = ["include/x86_64"]
+
+[target.'cfg(arch = "aarch64")'.build]
+include_dirs = ["include/aarch64"]
+
+[target.'cfg(arch = "i686")'.build]
+include_dirs = ["include/i686"]
+
+# THE TWO FORMS, OF WHICH A LINK TAKES ONE (`cxx_runtime'): `static-library' where an image
+# carries the library, whose names are then its own, `shared-library' where it uses the process's, and with that one, before
+# it, `nonshared-library': what each image holds itself. i386 has the static form.
+[runtime]
+artifacts = [
+  { abi = "x86_64-openkal", role = "static-library", path = "lib/x86_64-openkal/libokrt.a", provenance = "libokrt" },
+  { abi = "x86_64-openkal", role = "shared-library", path = "lib/x86_64-openkal/libokrt.okso", provenance = "libokrt" },
+  { abi = "x86_64-openkal", role = "nonshared-library", path = "lib/x86_64-openkal/libokrt_image.a", provenance = "libokrt" },
+  { abi = "aarch64-openkal", role = "static-library", path = "lib/aarch64-openkal/libokrt.a", provenance = "libokrt" },
+  { abi = "aarch64-openkal", role = "shared-library", path = "lib/aarch64-openkal/libokrt.okso", provenance = "libokrt" },
+  { abi = "aarch64-openkal", role = "nonshared-library", path = "lib/aarch64-openkal/libokrt_image.a", provenance = "libokrt" },
+  { abi = "i686-openkal", role = "static-library", path = "lib/i686-openkal/libokrt.a", provenance = "libokrt" },
+]

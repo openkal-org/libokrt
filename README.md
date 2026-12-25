@@ -6,7 +6,7 @@ programs what glibc and libstdc++ are to Linux programs.
 
 | Form | File | For |
 |---|---|---|
-| shared | `libokrt-1.okso` | programs, libraries and plugins that pass C++ objects and exceptions to one another |
+| shared | `libokrt.okso` | programs, libraries and plugins that pass C++ objects and exceptions to one another |
 | static | `libokrt.a` | a program that carries its own copy |
 
 | Part | Source |
@@ -15,17 +15,24 @@ programs what glibc and libstdc++ are to Linux programs.
 | C++ library, exceptions, type information | libc++, libc++abi and libunwind, through [openkal-llvm-runtime](https://github.com/openkal-org/openkal-llvm-runtime) |
 | allocator | mimalloc |
 
-It imports openkal's `kal_*` and the loader's operations, and nothing of any system.
+It imports openkal's `kal_*` and the loader's `oki_*`, and nothing of any system.
+
+## Use
+
+`mcpp build --target openkal` takes it from the platform: the static form for a program, the
+shared one for a library. `xlings install libokrt` brings the shared form for programs that
+were built with it.
 
 ## Compatibility
 
-From 1.0.0 on, a program built against one release runs on every later one. A name that is replaced
-keeps serving the programs that use it and is not offered to new ones. A change that cannot be
-forwarded takes a new file name, and the newest package carries every major version.
+What was built with one release runs with every later one ([docs/abi.md](docs/abi.md)). A name that
+is replaced keeps serving the programs that use it and is not offered to new ones.
 
-## Status
+## Build
 
-Before the first release: there is nothing to install yet.
+```bash
+mcpp build --release --target x86_64-openkal    # the library, and both packages beside it
+```
 
 ## License
 

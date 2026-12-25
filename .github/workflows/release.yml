@@ -1,0 +1,55 @@
+name: Release
+
+# What a release has: the library for its users, the package a build takes it from, the test images later
+# releases are held to, and the debug information of the library by build identity. A published release starts
+# it, and it attaches nothing before the release has passed what a pull request passes.
+
+on:
+  release:
+    types: [published]
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: the release whose files are to be attached again
+        required: true
+
+permissions:
+  contents: write
+  actions: read
+
+env:
+  TAG: ${{ inputs.tag || github.event.release.tag_name }}
+
+jobs:
+  ci:
+    uses: ./.github/workflows/ci.yml
+
+  attach:
+    needs: ci
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+      - name: The release is of the version the package states
+        run: |
+          version=$(sed -n 's/^version *= *"\(.*\)"/\1/p' mcpp.toml | head -1)
+          [ "$version" = "$TAG" ] || { echo "::error::the release is $TAG and the package $version"; exit 1; }
+      - uses: actions/download-artifact@v4
+        with: { path: got }
+      - name: The archives
+        run: |
+          # One archive each for every system: the same bytes for the same contents.
+          mkdir -p out tree/library tree/dev
+          pack() {   # <name> <directory>
+            tar --sort=name --mtime="@$(git log -1 --format=%ct)" --owner=0 --group=0 --numeric-owner --mode=u+rw,go+r \
+              -C "$2" -cf - . | gzip -9n > "out/$1.tar.gz"
+          }
+          mv got/dist/libokrt     "tree/library/libokrt-$TAG"
+          mv got/dist/libokrt-dev "tree/dev/libokrt-dev-$TAG"
+          pack "libokrt-$TAG"       tree/library
+          pack "libokrt-dev-$TAG"   tree/dev
+          pack "libokrt-$TAG-tests" got/tests
+          pack "libokrt-$TAG-debug" got/debug
+          (cd out && sha256sum *.tar.gz | tee SHA256SUMS)
+      - run: gh release upload "$TAG" out/* --clobber -R "$GITHUB_REPOSITORY"
+        env:
+          GH_TOKEN: ${{ github.token }}
