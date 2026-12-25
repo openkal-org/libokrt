@@ -12,7 +12,7 @@ this library's ledger is `abi/`.
 | File | `libokrt-1.okso` | `libokrt.a` |
 | Architectures | x86_64, aarch64 | x86_64, aarch64, i686 |
 | Contents | the names of the ledger, under their version nodes | the same objects |
-| An image that uses it | is bound to the one image of the process | carries what it uses, and exports none of it |
+| An image that uses it | is bound to the one image of the process | carries what it uses, and exports none of it but what the runner reads (`__okrun_snapshot`) |
 | Holds itself | `libokrt_image.a`: its entry, `atexit`, `at_quick_exit`, `pthread_atfork`, its end, the compiler's routines | — |
 
 Both are one compile of one source, so a program is the same whichever it takes. Two copies of the library in one

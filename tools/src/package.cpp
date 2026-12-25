@@ -18,6 +18,8 @@
 //   of these: the entry, src/image.c, the compiler's routines     libokrt_image.a as well, which is what an
 //                                                                 image holds itself where it shares the library
 //   openkal and the platform                                      neither: interfaces and the image's notes
+//
+// Their names are exported by the library that is linked of them; in an archive they are the image's own.
 import std;
 import nlohmann.json;
 import mcpplibs.os.process;
@@ -113,10 +115,56 @@ Objects sorted_out(const Options& o, const Sources& s) {
     return out;
 }
 
+// What the runner finds in an image by its name: the C library's part in a snapshot of what an image's
+// initialisers compute (openkal-image docs/snapshot.md).
+constexpr std::string_view read_by_the_runner[] = {"__okrun_snapshot", "__okrun_snapshot_start"};
+
+template <class T>
+T word(std::string_view bytes, std::size_t at) {
+    if (at + sizeof(T) > bytes.size()) throw failure("an object ends within its tables");
+    T value;
+    std::memcpy(&value, bytes.data() + at, sizeof value);
+    return value;
+}
+
+// An object whose definitions are of the image that holds them: none is exported, and none is kept by a link
+// because it could be. It is a byte of each symbol, and where a table and its fields are is the class's.
+std::string of_the_image(std::string object) {
+    if (!object.starts_with("\x7f" "ELF")) throw failure("the library consists of ELF objects");
+    const bool wide = object[4] == 2;
+    const auto address = [&](std::size_t in64, std::size_t in32) {
+        return wide ? static_cast<std::size_t>(word<std::uint64_t>(object, in64)) : word<std::uint32_t>(object, in32);
+    };
+    const std::size_t sections = address(40, 32), each = word<std::uint16_t>(object, wide ? 58 : 46), count = word<std::uint16_t>(object, wide ? 60 : 48);
+    if (count == 0) throw failure("an object has more sections than its header counts");
+    const auto field = [&](std::size_t section, std::size_t in64, std::size_t in32) {
+        const auto at = sections + section * each;
+        return address(at + in64, at + in32);
+    };
+    for (std::size_t section = 0; section < count; ++section) {
+        if (word<std::uint32_t>(object, sections + section * each + 4) != 2) continue;          // SHT_SYMTAB
+        const auto table = field(section, 24, 16), end = table + field(section, 32, 20), entry = field(section, 56, 36);
+        const auto names = field(word<std::uint32_t>(object, sections + section * each + (wide ? 40 : 24)), 24, 16);
+        for (auto symbol = table; symbol < end; symbol += entry) {
+            const auto info = symbol + (wide ? 4 : 12);
+            const bool local = static_cast<unsigned char>(object[info]) >> 4 == 0, defined = word<std::uint16_t>(object, info + 2) != 0;
+            const std::string_view name = object.c_str() + names + word<std::uint32_t>(object, symbol);
+            if (!local && defined && !std::ranges::contains(read_by_the_runner, name)) object[info + 1] = static_cast<char>((object[info + 1] & ~3) | 2);   // STV_HIDDEN
+        }
+    }
+    return object;
+}
+
 // Made anew: `q' keeps members of one name apart, and adds to an archive that is there.
 void archive(const fs::path& ar, const fs::path& at, const std::vector<std::string>& objects) {
+    auto members = at;
+    members += ".members";
     std::string words;
-    for (const auto& object : objects) words += std::format("\"{}\"\n", object);
+    for (std::size_t i = 0; i < objects.size(); ++i) {
+        const auto member = members / std::to_string(i) / fs::path(objects[i]).filename();
+        write(member, of_the_image(text_of(objects[i])));
+        words += std::format("\"{}\"\n", member.string());
+    }
     auto list = at;
     list += ".rsp";
     write(list, words);
@@ -128,6 +176,7 @@ void archive(const fs::path& ar, const fs::path& at, const std::vector<std::stri
     if (!ended) throw failure(std::format("{} cannot be started", ar.generic_string()));
     if (!ended->status.success()) throw failure(std::format("{} failed: {}", ar.generic_string(), ended->err));
     fs::remove(list);
+    fs::remove_all(members);
 }
 
 // --- the headers -------------------------------------------------------------------------

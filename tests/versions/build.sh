@@ -39,19 +39,19 @@ link() {      # <image> <word>...
 
 "$okld" note-source > "$work/ok-notes.S"
 compile "$work/ok-notes.S" > /dev/null
-exclude=--exclude-libs=libokrt.a:libokrt_image.a
 
 # A later release, as far as its user sees it: its names and their nodes.
 printf 'LIBOKRT_1.0 { global: okrt_main; local: *; };\nLIBOKRT_1.9 { global: later_name; } LIBOKRT_1.0;\n' > "$work/later.map"
 mkdir "$work/later"
 link "$work/later/libokrt-1.okso" -soname libokrt-1.okso --version-script="$work/later.map" "$(compile later.c)"
-link "$out/needs-later.oke" -e ok_main "$(compile needs-later.c)" $exclude "$lib/libokrt_image.a" "$work/later/libokrt-1.okso"
+link "$out/needs-later.oke" -e ok_main "$(compile needs-later.c)" "$lib/libokrt_image.a" "$work/later/libokrt-1.okso"
 
-# This release under the name of another major version.
+# This release under the name of another major version: the objects its build linked, without the platform's notes.
+mapfile -t objects < <(grep -v ok-notes "$(ls -t "$root"/target/"$arch"-openkal/*/objects/bin/libokrt-1.okso.list | head -1)")
 { echo 'LIBOKRT_2.0 { global:'; awk '!/^#/ && NF { print "  " $1 ";" }' "$root/abi/names.txt"; echo '  local: *; };'; } > "$work/second.map"
 link "$out/libokrt-2.okso" -soname libokrt-2.okso --version-script="$work/second.map" --dynamic-list="$root/abi/replaceable.list" \
-  --whole-archive "$lib/libokrt.a" --no-whole-archive
-second=("$(compile second.cpp)" $exclude "$lib/libokrt_image.a" "$out/libokrt-2.okso")
+  "${objects[@]}"
+second=("$(compile second.cpp)" "$lib/libokrt_image.a" "$out/libokrt-2.okso")
 link "$out/libsecond.okso" -soname libsecond.okso "${second[@]}"
 link "$out/second.oke" -e ok_main "$(compile second-program.cpp)" "${second[@]}"
-link "$out/majors.oke" -e ok_main "$(compile majors.cpp)" $exclude "$lib/libokrt_image.a" "$lib/libokrt-1.okso"
+link "$out/majors.oke" -e ok_main "$(compile majors.cpp)" "$lib/libokrt_image.a" "$lib/libokrt-1.okso"
