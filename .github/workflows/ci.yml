@@ -127,3 +127,18 @@ jobs:
         run: tests/run.sh "$OKRUN" "out/${{ matrix.arch }}"
       - name: The images of the releases before it
         run: tests/earlier.sh "$OKRUN" "${{ matrix.arch }}" "out/${{ matrix.arch }}/libokrt.okso"
+      # WHAT A MACHINE HAS IS NOT THE NEWEST RUNNER. A program that carries the library runs on okrun 0.8.0 and later
+      # (`okld inspect'), and it is run by two of before 0.10.0, which is the first that asks the library for the
+      # end of a program (1.0.1).
+      - name: A program that carries the library, under the runners of before
+        run: |
+          python=python3; [ "$RUNNER_OS" = Windows ] && python=python
+          for v in 0.8.5 0.9.0; do
+            at="$RUNNER_TEMP/okrun-$v"; mkdir -p "$at/images"
+            gh release download "$v" -R openkal-org/openkal-image -p "okrun-$v-${{ matrix.system }}.zip" -D "$at"
+            "$python" -m zipfile -e "$at/okrun-$v-${{ matrix.system }}.zip" "$at"
+            before=$(find "$at" -type f \( -path '*/bin/okrun' -o -name okrun.exe \) | head -1)
+            chmod +x "$before"
+            cp "out/${{ matrix.arch }}/ends.oke" "$at/images/"
+            BEFORE=1 tests/run.sh "$before" "$at/images"
+          done
