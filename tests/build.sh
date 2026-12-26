@@ -30,6 +30,7 @@ image small/add      libadd.okso
 image small/words    libwords.okso
 image small/program  small.oke
 image ends           ends.oke
+image leaves         leaves.oke
 image sqlite/half    libhalf.okso
 image sqlite/program sqlite-program.oke
 bash versions/build.sh "$arch"
