@@ -34,7 +34,18 @@ from_a_snapshot() {   # from_a_snapshot <program>
   tr -d '\r' < "$1.log"
   [ $status = 0 ] && grep -q -- '-- failures: 0 --' "$1.log" || wrong "$1 from a snapshot ended with $status"
 }
-for carries in small ends; do [ ! -e $carries.oke ] || from_a_snapshot $carries; done
+for carries in small ends leaves; do [ ! -e $carries.oke ] || from_a_snapshot $carries; done
+
+# What depends on time, asked for often and many at once: 1000 starts from the snapshot made last.
+if [ -e leaves.oke ] && grep -qs '^made' cache/*.sealing; then
+  echo "== leaves, 1000 starts"
+  for i in $(seq 40); do
+    ( n=0; for k in $(seq 25); do OKRUN_CACHE=$PWD/cache "$okrun" ./leaves.oke > /dev/null 2>&1 || n=$((n + 1)); done; echo $n > "leaves.$i" ) 2> /dev/null &
+  done
+  wait
+  n=$(cat leaves.[0-9]* | awk '{ n += $1 } END { print n }'); rm -f leaves.[0-9]*
+  if [ "$n" = 0 ]; then echo "  ok   each ended with 0"; else wrong "$n of 1000 starts of leaves did not end with 0"; fi
+fi
 
 # Linked with a later release than this one: refused before any of it runs, by the version it needs.
 if [ -e needs-later.oke ]; then

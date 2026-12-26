@@ -1,0 +1,26 @@
+# A program that carries what it uses of the library, and ends beside threads that have not begun.
+[package]
+name    = "leaves"
+version = "0.1.0"
+
+[dependencies]
+libokrt-dev = { path = "../../dist/libokrt-dev" }
+
+[targets.leaves]
+kind = "bin"
+main = "src/main.cpp"
+
+[target.'cfg(os = "openkal")']
+platform = "openkal-platform@0.33.14"
+link     = { seal = [["okld", "note", "{}"], ["okld", "place", "{}"]] }
+
+[target.'cfg(os = "openkal")'.tools]
+okld   = "openkal-tools@0.10.0"
+okrun  = "openkal-tools@0.10.0"
+okprof = "openkal-tools@0.10.0"
+
+[target.'cfg(all(os = "openkal", arch = "x86_64"))'.build]
+ldflags = ["-L../../dist/libokrt-dev/lib/x86_64-openkal", "-l:libokrt.a"]
+
+[target.'cfg(all(os = "openkal", arch = "aarch64"))'.build]
+ldflags = ["-L../../dist/libokrt-dev/lib/aarch64-openkal", "-l:libokrt.a"]
