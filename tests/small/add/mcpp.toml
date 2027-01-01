@@ -17,9 +17,9 @@ platform = "openkal-platform@0.33.14"
 link     = { seal = [["okld", "note", "{}"], ["okld", "place", "{}"]] }
 
 [target.'cfg(os = "openkal")'.tools]
-okld   = "openkal-tools@0.10.0"
-okrun  = "openkal-tools@0.10.0"
-okprof = "openkal-tools@0.10.0"
+okld   = "openkal-tools@0.10.13"
+okrun  = "openkal-tools@0.10.13"
+okprof = "openkal-tools@0.10.13"
 
 [target.'cfg(all(os = "openkal", arch = "x86_64"))'.build]
 ldflags = ["-L../../../dist/libokrt-dev/lib/x86_64-openkal", "-l:libokrt.a"]
