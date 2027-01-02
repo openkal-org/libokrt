@@ -62,19 +62,21 @@ jobs:
         run: for arch in x86_64 aarch64; do tools/ledger.sh check "$arch"; done
       - name: A small library stays small
         run: |
-          # As a package carries them, without what a debugger alone reads: a C library, and one that takes
-          # and returns strings.
+          # Without what a debugger alone reads, as they lie on a disk: a C library, and one that takes and
+          # returns strings. What `okld place` computed stays with an image that is split (openkal-tools
+          # 0.10.9) and is aligned to 64 KiB in the file, so up to that many bytes of it are a hole.
           okld=$(mcpp self env --target x86_64-openkal --format json | jq -r .data.tools.okld)
           for arch in x86_64 aarch64; do
             for limit in libadd:16384 libwords:307200; do
               cp "out/$arch/${limit%:*}.okso" small.okso
               "$okld" debug-split small.okso -o "$RUNNER_TEMP/debug" > /dev/null
-              size=$(stat -c %s small.okso)
+              cp --sparse=always small.okso there.okso
+              size=$(du -B1 there.okso | cut -f1)
               echo "$arch ${limit%:*}: $size bytes of ${limit#*:}"
               [ "$size" -le "${limit#*:}" ] || { echo "::error::${limit%:*}.okso for $arch has grown"; exit 1; }
             done
           done
-          rm small.okso
+          rm small.okso there.okso
       - uses: actions/upload-artifact@v4
         with: { name: dist, path: dist/, if-no-files-found: error }
       - uses: actions/upload-artifact@v4
